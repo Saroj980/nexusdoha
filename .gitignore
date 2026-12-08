@@ -8,8 +8,6 @@ Thumbs.db
 Markscard-*.pdf
 
 # Environment files (keep .env.example)
-.env
-.env.*
 !.env.example
 backend/.env
 backend/.env.*
@@ -47,3 +45,5 @@ backend/storage/framework/views/*
 backend/database/database.sqlite
 backend/.phpunit.result.cache
 
+config.bat
+node_modules
