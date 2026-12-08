@@ -1,0 +1,23 @@
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  width: 100%;
+}
+
+.marquee-content {
+  display: flex;
+  animation: marquee 20s linear infinite;
+  gap: var(--spacing-10);
+  padding: 0 var(--spacing-5);
+}
+
+.marquee-content:hover {
+  animation-play-state: paused;
+}
