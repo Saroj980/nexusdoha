@@ -1,11 +1,9 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
 import SafeImage from './SafeImage';
 import Link from 'next/link';
 import { getImageUrl } from '@/lib/image';
-import { Clock, MapPin } from 'lucide-react';
-import gsap from 'gsap';
+import { Clock, MapPin, ArrowRight } from 'lucide-react';
 
 interface PackageCardProps {
   name: string;
@@ -30,86 +28,120 @@ export default function PackageCard({
   destination,
   overview,
 }: PackageCardProps) {
-  const cardRef = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-
-    // Skip 3D tilt on touch devices
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-
-    const handleMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const xPct = (x / rect.width - 0.5) * 2;
-      const yPct = (y / rect.height - 0.5) * 2;
-
-      gsap.to(el, {
-        rotateY: xPct * 6,
-        rotateX: -yPct * 6,
-        duration: 0.4,
-        ease: 'power2.out',
-        transformPerspective: 800,
-      });
-    };
-
-    const handleLeave = () => {
-      gsap.to(el, {
-        rotateY: 0,
-        rotateX: 0,
-        duration: 0.6,
-        ease: 'elastic.out(1, 0.5)',
-      });
-    };
-
-    el.addEventListener('mousemove', handleMove);
-    el.addEventListener('mouseleave', handleLeave);
-
-    return () => {
-      el.removeEventListener('mousemove', handleMove);
-      el.removeEventListener('mouseleave', handleLeave);
-    };
-  }, []);
-
   return (
-    <Link ref={cardRef} href={`/packages/${slug}`} className="card package-card" style={{ transformStyle: 'preserve-3d' }}>
-      <div className="card-image">
+    <Link
+      href={`/packages/${slug}`}
+      className="swotah-tour-card group flex flex-col h-full no-underline"
+      style={{ textDecoration: 'none' }}
+    >
+      <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 10' }}>
         <SafeImage
           src={getImageUrl(thumbnail)}
           alt={name}
           width={800}
           height={500}
-          className="object-cover"
+          className="swotah-tour-card-img object-cover w-full h-full"
         />
-        <div className="card-image-overlay" />
-        {category && <span className="card-badge">{category}</span>}
-      </div>
-      <div className="card-body">
-        <h3 className="card-title">{name}</h3>
-        {overview && <p className="card-text">{overview}</p>}
-        <div className="card-meta">
-          <span className="card-price card-price-shimmer">
-            ${Number(price).toLocaleString()}
-            <span className="card-price-label"> / person</span>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(to top, rgba(3, 15, 36, 0.72) 0%, rgba(3, 15, 36, 0.1) 50%, transparent 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+
+        {/* Top-left Gold Price Pill */}
+        <span
+          style={{
+            position: 'absolute',
+            top: '0.875rem',
+            left: '0.875rem',
+            background: 'var(--color-accent-500)',
+            color: '#030f24',
+            padding: '5px 12px',
+            borderRadius: '99px',
+            fontSize: '0.75rem',
+            fontWeight: 800,
+            zIndex: 2,
+          }}
+        >
+          From ${Number(price).toLocaleString()}
+        </span>
+
+        {/* Top-right Category Pill */}
+        {category && (
+          <span
+            style={{
+              position: 'absolute',
+              top: '0.875rem',
+              right: '0.875rem',
+              background: 'rgba(11, 61, 145, 0.9)',
+              backdropFilter: 'blur(6px)',
+              color: '#ffffff',
+              padding: '5px 12px',
+              borderRadius: '99px',
+              fontSize: '0.7rem',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              zIndex: 2,
+            }}
+          >
+            {category}
           </span>
-          <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            {duration && (
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                <Clock size={14} />
-                {duration}{duration_type === 'hours' ? 'H' : 'D'}
+        )}
+
+        {/* Bottom Image Overlay Meta */}
+        {(duration || destination) && (
+          <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-white z-[2]">
+            {duration ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Clock size={13} className="text-[var(--color-accent-400)]" />
+                {duration} {duration_type === 'hours' ? 'Hours' : 'Days'}
               </span>
+            ) : (
+              <span />
             )}
             {destination && (
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                <MapPin size={14} />
+              <span className="inline-flex items-center gap-1 text-white/90">
+                <MapPin size={13} className="text-[var(--color-accent-400)]" />
                 {destination}
               </span>
             )}
+          </div>
+        )}
+      </div>
+
+      <div className="p-6 flex flex-col flex-1">
+        <h3
+          style={{ fontFamily: 'var(--font-display)' }}
+          className="text-xl font-bold text-[var(--color-gray-900)] group-hover:text-[var(--color-primary-600)] transition-colors mb-2 leading-snug"
+        >
+          {name}
+        </h3>
+        {overview && (
+          <p className="text-sm text-[var(--color-gray-600)] leading-relaxed line-clamp-2 mb-4 flex-1">
+            {overview}
+          </p>
+        )}
+        <div className="mt-auto pt-4 border-t border-[var(--color-gray-200)] flex items-center justify-between">
+          <div>
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--color-gray-500)]">
+              Starting from
+            </span>
+            <span className="text-lg font-extrabold text-[var(--color-primary-700)]">
+              ${Number(price).toLocaleString()}
+              <span className="text-xs font-medium text-[var(--color-gray-500)]"> / person</span>
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary-600)] px-4 py-1.5 text-xs font-bold text-[var(--color-primary-600)] group-hover:bg-[var(--color-primary-600)] group-hover:text-white transition-all">
+            View Tour <ArrowRight size={13} />
           </span>
         </div>
       </div>
+
+      <div className="swotah-tour-card-bar" />
     </Link>
   );
 }
