@@ -403,13 +403,14 @@ export default function HeroSlider({ slides, autoPlayInterval = 6000 }: HeroSlid
               <Link
                 key={idx}
                 href={deal.href}
-                className="inline-flex items-center gap-2.5 whitespace-nowrap hover:text-[var(--color-accent-400)] transition-colors"
+                style={{ color: '#ffffff', textDecoration: 'none' }}
+                className="inline-flex items-center gap-2.5 whitespace-nowrap hover:!text-[var(--color-accent-400)] transition-colors"
               >
-                <span className="font-semibold">{deal.label}</span>
-                <span className="rounded-full bg-[var(--color-primary-600)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-accent-300)]">
+                <span className="font-semibold text-white">{deal.label}</span>
+                <span className="rounded-full bg-[var(--color-accent-500)] px-2.5 py-0.5 text-[10px] font-extrabold text-[#030f24]">
                   {deal.tag}
                 </span>
-                <span className="text-white/25">&bull;</span>
+                <span className="text-white/40">&bull;</span>
               </Link>
             ))}
           </div>
@@ -447,7 +448,7 @@ export default function HeroSlider({ slides, autoPlayInterval = 6000 }: HeroSlid
       )}
 
       {/* Scroll Indicator */}
-      <div className="hero-scroll-indicator">
+      <div className="hero-scroll-indicator" style={{ bottom: '4.5rem' }}>
         <span className="scroll-mouse">
           <span className="scroll-wheel" />
         </span>
