@@ -3,11 +3,14 @@
 Thumbs.db
 *.swp
 *.swo
+*.zip
 
 # Unrelated personal files
 Markscard-*.pdf
 
 # Environment files (keep .env.example)
+.env
+.env.*
 !.env.example
 backend/.env
 backend/.env.*
