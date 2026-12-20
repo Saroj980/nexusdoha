@@ -7,7 +7,7 @@ import { apiFetch } from "@/lib/api";
 import InlineEntityField, { type EntityOption } from "@/components/dashboard/TourPackages/wizard/InlineEntityField";
 import {
   ArrowLeft, Save, User, Mail, Phone, MapPin, Calendar,
-  DollarSign, Sparkles, ChevronRight,
+  DollarSign, Compass, ChevronRight,
 } from "lucide-react";
 
 const PRIORITIES = [
@@ -212,7 +212,7 @@ export default function CreateCustomizeBookingPage() {
       </div>
 
       <div className="rounded-xl border border-[var(--color-primary-100)] bg-[var(--color-primary-50)]/50 px-4 py-3 text-sm text-[var(--color-primary-800)]">
-        <Sparkles className="w-4 h-4 inline mr-2 text-[var(--color-accent-600)]" />
+        <Compass className="w-4 h-4 inline mr-2 text-[var(--color-accent-600)]" />
         This creates a <strong>private package</strong> linked to a customize booking proposal. You can build the full itinerary in the workspace after saving.
       </div>
 

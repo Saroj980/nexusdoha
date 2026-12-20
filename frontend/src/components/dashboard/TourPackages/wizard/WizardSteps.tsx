@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import {
-  CheckCircle2, XCircle, Plus, Trash2, Sparkles, Users, MapPin,
+  CheckCircle2, XCircle, Plus, Trash2, ShieldCheck, Star, Users, MapPin,
   ImageIcon, Upload, HelpCircle, ChevronRight, Clock, DollarSign,
 } from "lucide-react";
 import InlineEntityField, { type EntityOption } from "./InlineEntityField";
@@ -102,7 +102,7 @@ function ChipListEditor({
 
 const TOUR_TYPES = [
   { value: "group", label: "Group Tour", desc: "Shared experience", icon: Users },
-  { value: "private", label: "Private Tour", desc: "Exclusive for your party", icon: Sparkles },
+  { value: "private", label: "Private Tour", desc: "Exclusive for your party", icon: ShieldCheck },
   { value: "semi_private", label: "Semi-Private", desc: "Small group luxury", icon: Users },
   { value: "self_guided", label: "Self-Guided", desc: "Explore at your pace", icon: MapPin },
 ] as const;
@@ -982,7 +982,7 @@ export function StepPreview({ form, countries, regions, categories }: {
         {highlights.length > 0 && (
           <div className="px-8 pb-8 bg-white border-t border-slate-100/60 pt-6">
             <p className="text-[var(--color-accent-800)] text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-1.5">
-              <Sparkles size={12} className="text-[var(--color-accent-500)] animate-pulse" /> Key Tour Highlights
+              <Star size={12} className="text-[var(--color-accent-500)]" /> Key Tour Highlights
             </p>
             <ul className="flex flex-wrap gap-2.5">
               {highlights.map((h, i) => (

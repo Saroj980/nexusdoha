@@ -17,7 +17,7 @@ import {
     Eye,
     Clock,
     CheckCircle2,
-    Sparkles,
+    Compass,
 } from 'lucide-react';
 
 interface BookingItem {
@@ -206,7 +206,7 @@ export default function AdminDashboardPage() {
             <div className="admin-page-header">
                 <div>
                     <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-accent-50)] border border-[var(--color-accent-200)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-accent-700)] mb-2">
-                        <Sparkles className="h-3 w-3 text-[var(--color-accent-500)]" />
+                        <Compass className="h-3 w-3 text-[var(--color-accent-500)]" />
                         Travel Control Center
                     </div>
                     <h1 className="admin-page-title font-[var(--font-display)]">

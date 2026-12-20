@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { apiFetch } from "@/lib/api";
 import { 
     Calendar, Utensils, Home, ChevronRight, ChevronLeft, MapPin, 
-    X, Sparkles, Image as ImageIcon, Check
+    X, Compass, Image as ImageIcon, Check
 } from "lucide-react";
 
 interface ItineraryDay {
@@ -81,7 +81,7 @@ export default function ItineraryTimeline({ packageId }: { packageId: number }) 
         <div className="relative w-full max-w-4xl mx-auto py-4">
             {/* Header intro */}
             <div className="flex items-center gap-2 mb-10 bg-[var(--color-primary-50)] p-4 rounded-xl border border-[var(--color-primary-100)]">
-                <Sparkles className="w-5 h-5 text-[var(--color-accent-600)] shrink-0" />
+                <Compass className="w-5 h-5 text-[var(--color-accent-600)] shrink-0" />
                 <div className="text-xs text-[var(--color-primary-800)] font-medium">Interactive timeline preview — how your customer sees the package.</div>
             </div>
 

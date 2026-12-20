@@ -25,7 +25,6 @@ import {
     Send,
     Plus,
     Hotel,
-    Sparkles,
     CheckCircle,
     X,
     FileText,
