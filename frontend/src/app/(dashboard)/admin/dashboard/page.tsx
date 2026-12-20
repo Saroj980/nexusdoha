@@ -239,97 +239,97 @@ export default function AdminDashboardPage() {
 
             {/* KPI Summary Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <div className="rounded-xl border border-[var(--color-gray-300)] bg-white p-5 shadow-xs hover:shadow-md transition-shadow">
+                <div className="rounded-xl border border-[var(--color-gray-300)] border-t-4 border-t-[var(--color-primary-600)] bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gray-500)]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-gray-600)]">
                             Total Bookings
                         </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-50)] text-[var(--color-primary-600)]">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-600)] text-white shadow-xs">
                             <Calendar className="h-5 w-5" />
                         </div>
                     </div>
                     <div className="mt-3 flex items-baseline justify-between">
-                        <p className="text-3xl font-bold text-[var(--color-gray-900)]">
+                        <p className="text-3xl font-bold text-[var(--color-primary-900)]">
                             {loading ? '—' : stats.totalBookings}
                         </p>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-accent-50)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-accent-700)]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-accent-100)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-accent-800)]">
                             <Clock className="h-3 w-3" />
                             {stats.pending} pending
                         </span>
                     </div>
-                    <p className="mt-2 text-xs text-[var(--color-gray-600)]">
+                    <p className="mt-2 text-xs font-medium text-[var(--color-gray-600)]">
                         {stats.confirmed} confirmed &bull; {stats.completed} completed
                     </p>
                 </div>
 
-                <div className="rounded-xl border border-[var(--color-gray-300)] bg-white p-5 shadow-xs hover:shadow-md transition-shadow">
+                <div className="rounded-xl bg-[var(--color-primary-600)] p-5 text-white shadow-md hover:shadow-lg transition-shadow">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gray-500)]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-primary-100)]">
                             Booking Revenue
                         </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-50)] text-[var(--color-accent-600)]">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-500)] text-[var(--color-primary-900)] shadow-xs">
                             <DollarSign className="h-5 w-5" />
                         </div>
                     </div>
                     <div className="mt-3 flex items-baseline justify-between">
-                        <p className="text-3xl font-bold text-[var(--color-gray-900)]">
+                        <p className="text-3xl font-bold text-white">
                             {loading ? '—' : `$${stats.revenue.toLocaleString()}`}
                         </p>
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--color-accent-300)]">
                             <TrendingUp className="h-3 w-3" />
                             Confirmed
                         </span>
                     </div>
-                    <p className="mt-2 text-xs text-[var(--color-gray-600)]">
+                    <p className="mt-2 text-xs text-[var(--color-primary-100)]">
                         From confirmed &amp; completed tours
                     </p>
                 </div>
 
-                <div className="rounded-xl border border-[var(--color-gray-300)] bg-white p-5 shadow-xs hover:shadow-md transition-shadow">
+                <div className="rounded-xl border border-[var(--color-gray-300)] border-t-4 border-t-[var(--color-accent-500)] bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gray-500)]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-gray-600)]">
                             Tour Packages
                         </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-50)] text-[var(--color-primary-600)]">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary-600)] text-white shadow-xs">
                             <Map className="h-5 w-5" />
                         </div>
                     </div>
                     <div className="mt-3 flex items-baseline justify-between">
-                        <p className="text-3xl font-bold text-[var(--color-gray-900)]">
+                        <p className="text-3xl font-bold text-[var(--color-primary-900)]">
                             {loading ? '—' : packagesTotal}
                         </p>
                         <Link
                             href="/admin/tour-packages"
-                            className="inline-flex items-center gap-0.5 text-xs font-semibold text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)]"
+                            className="inline-flex items-center gap-0.5 text-xs font-bold text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)]"
                         >
                             Manage
                             <ArrowUpRight className="h-3.5 w-3.5" />
                         </Link>
                     </div>
-                    <p className="mt-2 text-xs text-[var(--color-gray-600)]">
+                    <p className="mt-2 text-xs font-medium text-[var(--color-gray-600)]">
                         {stats.publishedPackages} published in catalog
                     </p>
                 </div>
 
-                <div className="rounded-xl border border-[var(--color-gray-300)] bg-white p-5 shadow-xs hover:shadow-md transition-shadow">
+                <div className="rounded-xl border border-[var(--color-gray-300)] border-t-4 border-t-[var(--color-primary-600)] bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-gray-500)]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-gray-600)]">
                             Custom Proposals
                         </span>
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-50)] text-[var(--color-accent-600)]">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-500)] text-[var(--color-primary-900)] shadow-xs">
                             <FileText className="h-5 w-5" />
                         </div>
                     </div>
                     <div className="mt-3 flex items-baseline justify-between">
-                        <p className="text-3xl font-bold text-[var(--color-gray-900)]">
+                        <p className="text-3xl font-bold text-[var(--color-primary-900)]">
                             {loading ? '—' : proposals.length}
                         </p>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-primary-50)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-primary-700)]">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-primary-100)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-primary-800)]">
                             <CheckCircle2 className="h-3 w-3" />
                             {stats.approvedProposals} approved
                         </span>
                     </div>
-                    <p className="mt-2 text-xs text-[var(--color-gray-600)]">
+                    <p className="mt-2 text-xs font-medium text-[var(--color-gray-600)]">
                         Tailored client itineraries
                     </p>
                 </div>
@@ -377,9 +377,9 @@ export default function AdminDashboardPage() {
                                             style={{ height: `${heightPct}%` }}
                                             className={`w-full rounded-t-lg transition-all duration-300 ${
                                                 isPeak
-                                                    ? 'bg-gradient-to-t from-[var(--color-accent-600)] to-[var(--color-accent-400)] shadow-sm'
+                                                    ? 'bg-[var(--color-accent-500)] shadow-sm'
                                                     : m.count > 0
-                                                    ? 'bg-gradient-to-t from-[var(--color-primary-700)] to-[var(--color-primary-400)] group-hover:from-[var(--color-primary-600)] group-hover:to-[var(--color-primary-300)]'
+                                                    ? 'bg-[var(--color-primary-600)] group-hover:bg-[var(--color-primary-700)]'
                                                     : 'bg-[var(--color-gray-200)]'
                                             }`}
                                             title={`${m.label}: ${m.count} bookings ($${m.revenue.toLocaleString()})`}

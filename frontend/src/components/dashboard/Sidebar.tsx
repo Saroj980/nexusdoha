@@ -92,7 +92,7 @@ export function Sidebar({ open, setOpen }: { open: boolean; setOpen: (val: boole
                 <div className="flex-1 overflow-y-auto py-4 space-y-5">
                     {MENU_GROUPS.map((group) => (
                         <div key={group.label}>
-                            <p className="px-5 mb-2 text-[0.65rem] font-bold uppercase tracking-widest text-[var(--color-primary-600)] opacity-70">
+                            <p className="px-5 mb-2 text-[0.65rem] font-bold uppercase tracking-widest text-[var(--color-primary-700)]">
                                 {group.label}
                             </p>
                             <nav className="space-y-1 px-3">
