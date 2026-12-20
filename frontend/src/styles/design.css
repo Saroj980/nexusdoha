@@ -2493,3 +2493,107 @@ a:hover {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+
+/* ── Swotah-Inspired Motion & Travel Card Utilities ── */
+@keyframes swotahMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes swotahMarqueeReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.swotah-marquee-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.swotah-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: swotahMarquee 38s linear infinite;
+}
+
+.swotah-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: swotahMarqueeReverse 44s linear infinite;
+}
+
+.swotah-marquee-wrap:hover .swotah-marquee-track,
+.swotah-marquee-wrap:hover .swotah-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+.swotah-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: swotahMarquee 32s linear infinite;
+}
+
+.swotah-ticker-wrap:hover .swotah-ticker-track {
+  animation-play-state: paused;
+}
+
+.swotah-accent-bar {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.swotah-accent-bar span {
+  display: block;
+  height: 3.5px;
+  border-radius: 99px;
+}
+
+.swotah-tour-card {
+  position: relative;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.35s ease;
+}
+
+.swotah-tour-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px -12px rgba(11, 61, 145, 0.18);
+  border-color: var(--color-primary-200);
+}
+
+.swotah-tour-card-img {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.swotah-tour-card:hover .swotah-tour-card-img {
+  transform: scale(1.06);
+}
+
+.swotah-tour-card-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary-600), var(--color-accent-500));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.swotah-tour-card:hover .swotah-tour-card-bar {
+  transform: scaleX(1);
+}

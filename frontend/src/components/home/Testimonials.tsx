@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Star, Quote, ArrowLeft, ArrowRight } from 'lucide-react';
+import React from 'react';
+import { Star, ArrowRight, ShieldCheck } from 'lucide-react';
 import { FadeInUp } from '@/components/ui/Reveal';
 import { TESTIMONIALS } from '@/content/site-content';
 import Link from 'next/link';
@@ -14,93 +13,104 @@ const reviews = TESTIMONIALS.map((t) => ({
   avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=0B3D91&color=fff`,
 }));
 
-export default function Testimonials() {
-  const scrollRef = useRef<HTMLDivElement>(null);
+function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
+  return (
+    <div
+      style={{
+        width: 'clamp(290px, 30vw, 370px)',
+        flexShrink: 0,
+        background: '#F8FAFC',
+        padding: '1.75rem',
+        borderRadius: '20px',
+        border: '1px solid #e2e8f0',
+        boxShadow: '0 6px 20px rgba(11, 61, 145, 0.04)',
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+      className="hover:border-[var(--color-primary-300)] hover:bg-white transition-all duration-300"
+    >
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
+        <div style={{ display: 'flex', gap: '3px', color: 'var(--color-accent-500)' }}>
+          {[...Array(5)].map((_, i) => (
+            <Star key={i} size={14} fill="currentColor" />
+          ))}
+        </div>
+        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--color-primary-600)]">
+          <ShieldCheck size={13} /> Verified
+        </span>
+      </div>
 
-  const scroll = (dir: 'left' | 'right') => {
-    if (scrollRef.current) {
-      const scrollAmount = 350;
-      scrollRef.current.scrollBy({
-        left: dir === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth'
-      });
-    }
-  };
+      <p style={{ color: 'var(--color-gray-700)', fontSize: '0.9375rem', lineHeight: 1.65, marginBottom: '1.5rem', flexGrow: 1 }}>
+        &ldquo;{review.text}&rdquo;
+      </p>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', paddingTop: '0.75rem', borderTop: '1px solid #e2e8f0' }}>
+        <img
+          src={review.avatar}
+          alt={review.name}
+          style={{ width: '44px', height: '44px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--color-accent-400)' }}
+        />
+        <div>
+          <div style={{ fontWeight: 700, color: 'var(--color-gray-900)', fontSize: '0.9rem' }}>{review.name}</div>
+          <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>{review.location}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Testimonials() {
+  const marqueeList = [...reviews, ...reviews];
 
   return (
     <section className="section-padding" style={{ background: '#FFFFFF', overflow: 'hidden' }}>
       <div className="container">
-        
         <FadeInUp>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 'var(--spacing-10)', flexWrap: 'wrap', gap: '2rem' }}>
-            <div style={{ maxWidth: '600px' }}>
-              <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-primary-600)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem', display: 'block' }}>
-                Traveler Stories
+            <div style={{ maxWidth: '620px' }}>
+              <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-primary-600)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '0.75rem', display: 'block' }}>
+                In Our Travellers&apos; Own Words
               </span>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', color: 'var(--color-gray-900)', lineHeight: 1.1 }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.25rem, 4vw, 3.25rem)', color: 'var(--color-gray-900)', lineHeight: 1.1, marginBottom: '0.75rem' }}>
                 Guest Testimonials
               </h2>
-              <Link href="/testimonials" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', marginTop: '1rem', color: 'var(--color-primary-600)', fontWeight: 600, fontSize: '0.875rem', textDecoration: 'none' }}>
+              <div className="swotah-accent-bar mb-4">
+                <span style={{ width: '28px', background: 'var(--color-primary-600)' }} />
+                <span style={{ width: '20px', background: 'var(--color-accent-500)' }} />
+                <span style={{ width: '14px', background: 'var(--color-primary-400)' }} />
+                <span style={{ width: '10px', background: 'var(--color-accent-300)' }} />
+                <span style={{ width: '8px', background: 'var(--color-primary-800)' }} />
+              </div>
+              <Link href="/testimonials" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--color-primary-600)', fontWeight: 600, fontSize: '0.875rem', textDecoration: 'none' }}>
                 View all reviews <ArrowRight size={16} />
               </Link>
             </div>
-            
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button onClick={() => scroll('left')} style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#fff', border: '1px solid var(--color-gray-200)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--color-gray-700)' }}>
-                <ArrowLeft size={18} />
-              </button>
-              <button onClick={() => scroll('right')} style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--color-gray-900)', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#fff' }}>
-                <ArrowRight size={18} />
-              </button>
+
+            <div className="inline-flex items-center gap-3 rounded-full border border-[var(--color-gray-200)] bg-[#F8FAFC] px-5 py-2.5 shadow-xs">
+              <div className="flex items-center gap-1 text-[var(--color-accent-500)]">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={14} fill="currentColor" />
+                ))}
+              </div>
+              <span className="text-sm font-bold text-[var(--color-gray-900)]">4.9 / 5.0</span>
+              <span className="text-xs text-[var(--color-gray-500)]">Verified Doha Guests</span>
             </div>
           </div>
         </FadeInUp>
+      </div>
 
-        {/* Compact Horizontal Carousel */}
-        <div 
-          ref={scrollRef}
-          className="hide-scrollbar" 
-          style={{ 
-            display: 'flex', gap: 'var(--spacing-6)', overflowX: 'auto', 
-            paddingBottom: '2rem', scrollSnapType: 'x mandatory',
-            margin: '0 calc(-50vw + 50%)', padding: '0 calc(50vw - 50%) 2rem calc(50vw - 50%)',
-          }}
-        >
-          {reviews.map((review, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              style={{ flex: '0 0 clamp(280px, 80vw, 380px)', scrollSnapAlign: 'start' }}
-            >
-              <div style={{ 
-                background: '#F8FAFC', padding: '2rem', 
-                borderRadius: '24px', border: '1px solid var(--color-gray-100)',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.02)', height: '100%',
-                display: 'flex', flexDirection: 'column'
-              }}>
-                <div style={{ display: 'flex', gap: '2px', color: 'var(--color-accent-500)', marginBottom: '1.25rem' }}>
-                  {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
-                </div>
-                
-                <p style={{ color: 'var(--color-gray-700)', fontSize: '1rem', lineHeight: 1.6, marginBottom: '2rem', flexGrow: 1 }}>
-                  "{review.text}"
-                </p>
-                
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <img src={review.avatar} alt={review.name} style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #fff', boxShadow: '0 2px 10px rgba(0,0,0,0.05)' }} />
-                  <div>
-                    <div style={{ fontWeight: 700, color: 'var(--color-gray-900)', fontSize: '0.9375rem' }}>{review.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>{review.location}</div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+      {/* Swotah-style Dual-Row Infinite Marquee with Edge Fade */}
+      <div className="swotah-marquee-wrap swotah-marquee-mask space-y-6">
+        <div className="swotah-marquee-track gap-6 px-3">
+          {marqueeList.map((review, index) => (
+            <ReviewCard key={`row1-${index}`} review={review} />
           ))}
         </div>
-        
+        <div className="swotah-marquee-track-reverse gap-6 px-3">
+          {[...marqueeList].reverse().map((review, index) => (
+            <ReviewCard key={`row2-${index}`} review={review} />
+          ))}
+        </div>
       </div>
     </section>
   );

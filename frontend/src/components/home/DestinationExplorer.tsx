@@ -50,9 +50,16 @@ export default function DestinationExplorer({ destinations = [] }: { destination
             <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-primary-600)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem', display: 'block' }}>
               Curated Escapes
             </span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', color: 'var(--color-gray-900)', lineHeight: 1.1, maxWidth: '600px', marginBottom: '2rem' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', color: 'var(--color-gray-900)', lineHeight: 1.1, maxWidth: '600px', marginBottom: '1rem' }}>
               Discover the Extraordinary
             </h2>
+            <div className="swotah-accent-bar mb-6">
+              <span style={{ width: '28px', background: 'var(--color-primary-600)' }} />
+              <span style={{ width: '20px', background: 'var(--color-accent-500)' }} />
+              <span style={{ width: '14px', background: 'var(--color-primary-400)' }} />
+              <span style={{ width: '10px', background: 'var(--color-accent-300)' }} />
+              <span style={{ width: '8px', background: 'var(--color-primary-800)' }} />
+            </div>
           </div>
           
           {/* Elegant Pill Filters */}
@@ -125,20 +132,36 @@ export default function DestinationExplorer({ destinations = [] }: { destination
                         transition={{ duration: 0.8, ease: "easeOut" }}
                       />
                       {/* Hover Content */}
-                      <div style={{ position: 'absolute', inset: 0, padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 80%)' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <div>
-                            <div style={{ display: 'inline-block', background: 'rgba(255,255,255,0.9)', color: 'var(--color-primary-600)', padding: '6px 16px', borderRadius: '99px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.75rem', backdropFilter: 'blur(10px)' }}>
+                      <div style={{ position: 'absolute', inset: 0, padding: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', background: 'linear-gradient(to top, rgba(3, 15, 36, 0.85) 0%, rgba(3, 15, 36, 0.25) 55%, transparent 100%)' }}>
+                        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1rem' }}>
+                          <div style={{ flex: 1 }}>
+                            <div style={{ display: 'inline-block', background: 'var(--color-accent-500)', color: '#030f24', padding: '5px 14px', borderRadius: '99px', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.75rem' }}>
                               {dest.region || 'Qatar'}
                             </div>
                             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: isLarge ? '2.5rem' : '1.5rem', color: '#fff', margin: 0, lineHeight: 1.1 }}>
                               {dest.name}
                             </h3>
+                            {isLarge && (
+                              <div className="mt-4 pt-3 border-t border-white/20 grid grid-cols-3 gap-4 max-w-md text-white">
+                                <div>
+                                  <div className="text-sm font-bold text-[var(--color-accent-400)]">Curated</div>
+                                  <div className="text-[11px] text-white/75">Local Guides</div>
+                                </div>
+                                <div>
+                                  <div className="text-sm font-bold text-[var(--color-accent-400)]">Private</div>
+                                  <div className="text-[11px] text-white/75">VIP Transfers</div>
+                                </div>
+                                <div>
+                                  <div className="text-sm font-bold text-[var(--color-accent-400)]">24/7</div>
+                                  <div className="text-[11px] text-white/75">Doha Support</div>
+                                </div>
+                              </div>
+                            )}
                           </div>
                           <motion.div 
-                            variants={{ hover: { x: 5, opacity: 1 }, initial: { x: 0, opacity: 0 } }}
+                            variants={{ hover: { x: 4, scale: 1.05 }, initial: { x: 0, scale: 1 } }}
                             initial="initial"
-                            style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--color-accent-500)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                            style={{ width: '46px', height: '46px', borderRadius: '50%', background: 'var(--color-accent-500)', color: '#030f24', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
                           >
                             <ArrowRight size={20} />
                           </motion.div>

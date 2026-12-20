@@ -342,7 +342,10 @@ export default function HeroSlider({ slides, autoPlayInterval = 6000 }: HeroSlid
       {/* Content */}
       <div className="container hero-slider-container">
         <div ref={contentRef} className="hero-slider-content">
-          <span className="hero-kicker">Nexus Doha Collection</span>
+          <span className="hero-kicker inline-flex items-center gap-2.5">
+            <span className="inline-block h-4 w-[3px] rounded-full bg-[var(--color-accent-500)]" />
+            Doha &bull; Qatar &bull; Transit &amp; Stopovers
+          </span>
           <h1 className="hero-title">
             {current.title.split(/\s+/).map((word, i, arr) => (
               <React.Fragment key={i}>
@@ -353,13 +356,63 @@ export default function HeroSlider({ slides, autoPlayInterval = 6000 }: HeroSlid
               </React.Fragment>
             ))}
           </h1>
+          <div className="h-[3px] w-14 rounded-full bg-[var(--color-accent-500)] mb-4" />
           <p className="hero-subtitle">{current.subtitle}</p>
-          {current.ctaText && current.ctaLink && (
-            <Link href={current.ctaLink} className="hero-cta">
-              {current.ctaText}
-              <ArrowRight size={20} />
+          <div className="hero-cta flex flex-wrap items-center gap-3.5">
+            {current.ctaText && current.ctaLink && (
+              <Link
+                href={current.ctaLink}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-accent-500)] px-7 py-3.5 text-sm font-bold text-[#030f24] shadow-lg transition-all duration-300 hover:bg-[var(--color-accent-400)] hover:-translate-y-0.5"
+              >
+                {current.ctaText}
+                <ArrowRight size={18} />
+              </Link>
+            )}
+            <Link
+              href="/custom-tour"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-600)]/90 border border-white/25 backdrop-blur-sm px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-[var(--color-primary-600)] hover:-translate-y-0.5"
+            >
+              Speak to a Specialist
             </Link>
-          )}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Swotah-Style Marquee Deals Ticker */}
+      <div className="swotah-ticker-wrap absolute bottom-0 left-0 right-0 z-20 flex h-12 items-center bg-[#030f24]/92 backdrop-blur-md border-t border-white/10">
+        <div
+          className="shrink-0 h-full flex items-center bg-[var(--color-accent-500)] px-4 sm:px-6 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#030f24]"
+          style={{ clipPath: 'polygon(0 0, 92% 0, 100% 100%, 0% 100%)' }}
+        >
+          Doha Highlights
+        </div>
+        <div className="flex-1 overflow-hidden">
+          <div className="swotah-ticker-track gap-8 px-6 text-xs text-white/90">
+            {[
+              { label: '8+ Hours Doha Transit Tour', tag: 'BESTSELLER', href: '/packages?type=transit-8' },
+              { label: '12+ Hours Layover & Desert Safari', tag: 'POPULAR', href: '/packages?type=transit-12' },
+              { label: 'Stopover in Doha (2–4 Days)', tag: 'CURATED', href: '/packages?type=stopover' },
+              { label: 'Corporate & MICE Events', tag: 'VIP', href: '/corporate-mice' },
+              { label: 'Request a Custom Itinerary', tag: 'TAILOR-MADE', href: '/custom-tour' },
+              { label: '8+ Hours Doha Transit Tour', tag: 'BESTSELLER', href: '/packages?type=transit-8' },
+              { label: '12+ Hours Layover & Desert Safari', tag: 'POPULAR', href: '/packages?type=transit-12' },
+              { label: 'Stopover in Doha (2–4 Days)', tag: 'CURATED', href: '/packages?type=stopover' },
+              { label: 'Corporate & MICE Events', tag: 'VIP', href: '/corporate-mice' },
+              { label: 'Request a Custom Itinerary', tag: 'TAILOR-MADE', href: '/custom-tour' },
+            ].map((deal, idx) => (
+              <Link
+                key={idx}
+                href={deal.href}
+                className="inline-flex items-center gap-2.5 whitespace-nowrap hover:text-[var(--color-accent-400)] transition-colors"
+              >
+                <span className="font-semibold">{deal.label}</span>
+                <span className="rounded-full bg-[var(--color-primary-600)] px-2 py-0.5 text-[10px] font-bold text-[var(--color-accent-300)]">
+                  {deal.tag}
+                </span>
+                <span className="text-white/25">&bull;</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
 

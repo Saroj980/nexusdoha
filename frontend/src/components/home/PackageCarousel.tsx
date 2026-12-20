@@ -90,9 +90,16 @@ export default function PackageCarousel({ packages }: Props) {
               <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary-600)', textTransform: 'uppercase', letterSpacing: '0.12em', display: 'block', marginBottom: '0.75rem' }}>
                 Tour Packages
               </span>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', color: 'var(--color-gray-900)', lineHeight: 1.15, marginBottom: '1rem' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', color: 'var(--color-gray-900)', lineHeight: 1.15, marginBottom: '0.75rem' }}>
                 Best Things to Do in Doha During Layover, Stopover or Multi-Day Trip
               </h2>
+              <div className="swotah-accent-bar mb-4">
+                <span style={{ width: '28px', background: 'var(--color-primary-600)' }} />
+                <span style={{ width: '20px', background: 'var(--color-accent-500)' }} />
+                <span style={{ width: '14px', background: 'var(--color-primary-400)' }} />
+                <span style={{ width: '10px', background: 'var(--color-accent-300)' }} />
+                <span style={{ width: '8px', background: 'var(--color-primary-800)' }} />
+              </div>
               <p style={{ color: 'var(--color-gray-600)', fontSize: '1.0625rem', lineHeight: 1.6 }}>
                 Transit tours from Hamad Airport, stopover packages, desert safaris, and tailor-made holidays.
               </p>
@@ -168,86 +175,103 @@ export default function PackageCarousel({ packages }: Props) {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               style={{ flex: '0 0 clamp(300px, 30vw, 400px)', scrollSnapAlign: 'start', position: 'relative' }}
             >
-              <motion.div 
-                className="group"
-                style={{ 
-                  position: 'relative', borderRadius: '24px', overflow: 'hidden',
-                  background: '#fff', height: '100%', border: '1px solid var(--color-gray-200)',
-                  boxShadow: '0 10px 40px rgba(0,0,0,0.03)'
-                }}
-                whileHover={{ y: -8, boxShadow: '0 20px 40px rgba(0,0,0,0.08)' }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
+              <div className="swotah-tour-card group h-full flex flex-col">
                 {/* Image Area */}
                 <Link href={`/packages/${pkg.slug}`} style={{ display: 'block', textDecoration: 'none' }}>
                   <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
-                    <motion.img 
-                      src={pkg.image} 
-                      alt={pkg.name} 
+                    <img
+                      src={pkg.image}
+                      alt={pkg.name}
+                      className="swotah-tour-card-img"
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                      transition={{ duration: 1.5, ease: "easeOut" }}
-                      whileHover={{ scale: 1.05 }}
                     />
-                    
-                    {/* Floating Bookmark */}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: 'linear-gradient(to top, rgba(3, 15, 36, 0.72) 0%, rgba(3, 15, 36, 0.12) 45%, transparent 100%)',
+                        pointerEvents: 'none',
+                      }}
+                    />
+
+                    {/* Top-left Gold Price Pill (Swotah style) */}
                     <div style={{
-                      position: 'absolute', top: '1rem', right: '1rem',
-                      background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(8px)',
-                      width: '36px', height: '36px', borderRadius: '50%',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      color: 'var(--color-gray-600)', zIndex: 2
+                      position: 'absolute', top: '0.875rem', left: '0.875rem',
+                      background: 'var(--color-accent-500)', color: '#030f24',
+                      padding: '5px 12px', borderRadius: '99px',
+                      fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.02em',
+                      boxShadow: '0 4px 12px rgba(0,0,0,0.18)', zIndex: 2
                     }}>
-                      <Heart size={18} />
+                      From {parseFloat(pkg.price).toLocaleString()} QAR
                     </div>
 
-                    {/* Badge */}
+                    {/* Top-right Category Pill */}
                     <div style={{
-                      position: 'absolute', top: '1rem', left: '1rem',
-                      background: 'var(--color-gray-900)', color: '#fff',
-                      padding: '4px 12px', borderRadius: '99px',
-                      fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em'
+                      position: 'absolute', top: '0.875rem', right: '0.875rem',
+                      background: 'rgba(11, 61, 145, 0.9)', backdropFilter: 'blur(6px)',
+                      color: '#fff', padding: '5px 12px', borderRadius: '99px',
+                      fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', zIndex: 2
                     }}>
                       {pkg.category}
+                    </div>
+
+                    {/* Bottom Image Duration Overlay */}
+                    <div style={{
+                      position: 'absolute', bottom: '0.875rem', left: '1rem', right: '1rem',
+                      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                      color: '#fff', fontSize: '0.75rem', fontWeight: 600, zIndex: 2
+                    }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                        <Clock size={14} className="text-[var(--color-accent-400)]" />
+                        {pkg.duration} {pkg.duration_type === 'hours' ? 'Hours' : 'Days'}
+                      </span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--color-accent-300)' }}>
+                        <CheckCircle size={13} /> Available
+                      </span>
                     </div>
                   </div>
                 </Link>
 
                 {/* Content Area */}
-                <div style={{ padding: '1.5rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: 'var(--color-primary-600)', fontWeight: 600, fontSize: '0.875rem' }}>
-                      <Star size={14} fill="currentColor" /> 4.9 <span style={{ color: 'var(--color-gray-400)', fontWeight: 400 }}>(120)</span>
+                <div style={{ padding: '1.35rem 1.5rem 1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: 'var(--color-primary-600)', fontWeight: 700, fontSize: '0.8125rem' }}>
+                      <Star size={14} fill="var(--color-accent-500)" color="var(--color-accent-500)" /> 4.9
+                      <span style={{ color: 'var(--color-gray-500)', fontWeight: 400 }}>(Verified)</span>
                     </div>
-                    <div style={{ color: 'var(--color-success)', fontSize: '0.75rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <CheckCircle size={12} /> Available
-                    </div>
+                    <Heart size={16} className="text-[var(--color-gray-400)] group-hover:text-[var(--color-accent-500)] transition-colors" />
                   </div>
 
                   <Link href={`/packages/${pkg.slug}`} style={{ textDecoration: 'none' }}>
-                    <h3 style={{ 
-                      fontFamily: 'var(--font-display)', fontSize: '1.375rem', 
-                      color: 'var(--color-gray-900)', marginBottom: '0.5rem', lineHeight: 1.2
-                    }}>
+                    <h3 style={{
+                      fontFamily: 'var(--font-display)', fontSize: '1.3rem',
+                      color: 'var(--color-gray-900)', marginBottom: '0.65rem', lineHeight: 1.25
+                    }} className="group-hover:text-[var(--color-primary-600)] transition-colors">
                       {pkg.name}
                     </h3>
                   </Link>
 
-                  <div style={{ 
+                  <div style={{
                     display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                    borderTop: '1px solid var(--color-gray-200)', paddingTop: '1.25rem', marginTop: '1.25rem'
+                    borderTop: '1px solid var(--color-gray-200)', paddingTop: '1rem', marginTop: 'auto'
                   }}>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span style={{ color: 'var(--color-gray-500)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Starting from</span>
-                      <span style={{ color: 'var(--color-gray-900)', fontWeight: 700, fontSize: '1.25rem' }}>
+                      <span style={{ color: 'var(--color-gray-500)', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>Starting from</span>
+                      <span style={{ color: 'var(--color-primary-700)', fontWeight: 800, fontSize: '1.125rem' }}>
                         {parseFloat(pkg.price).toLocaleString()} QAR
                       </span>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--color-gray-600)', fontSize: '0.875rem', fontWeight: 500 }}>
-                      <Clock size={16} color="var(--color-primary-600)" /> {pkg.duration} {pkg.duration_type === 'hours' ? 'Hours' : 'Days'}
-                    </div>
+                    <Link
+                      href={`/packages/${pkg.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-primary-600)] px-4 py-1.5 text-xs font-bold text-[var(--color-primary-600)] transition-all duration-300 group-hover:bg-[var(--color-primary-600)] group-hover:text-white"
+                    >
+                      View Tour
+                      <ArrowRight size={13} />
+                    </Link>
                   </div>
                 </div>
-              </motion.div>
+                <div className="swotah-tour-card-bar" />
+              </div>
             </motion.div>
           ))}
         </div>

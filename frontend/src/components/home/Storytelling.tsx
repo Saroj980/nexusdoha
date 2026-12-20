@@ -2,11 +2,11 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Sparkles, MapPin, Compass } from 'lucide-react';
+import { Shield, Award, MapPin, Compass } from 'lucide-react';
 import { FadeInUp } from '@/components/ui/Reveal';
 import { WHY_NEXUS_STEPS } from '@/content/site-content';
 
-const stepIcons = [Compass, Sparkles, Shield, MapPin];
+const stepIcons = [Compass, Award, Shield, MapPin];
 
 const journeySteps = WHY_NEXUS_STEPS.map((step, i) => ({
   icon: stepIcons[i] || Compass,
