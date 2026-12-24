@@ -31,6 +31,7 @@ export async function apiFetch<T>(endpoint: string, options: FetchOptions = {}):
 
     const response = await fetch(url, {
         ...init,
+        signal: init.signal ?? (typeof AbortSignal !== "undefined" && "timeout" in AbortSignal ? AbortSignal.timeout(10000) : undefined),
         headers: {
             ...headers,
             ...init.headers,

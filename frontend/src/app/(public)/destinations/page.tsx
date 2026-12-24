@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: 'Explore our curated travel destinations across Qatar and the GCC. From the modern skyline of Doha to the serene deserts of the interior.',
 };
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 interface Destination {
   id: number;

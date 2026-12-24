@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: 'Browse our tour categories — Desert Safaris, City Tours, Cultural Experiences, Luxury Cruises, and more. Find the perfect adventure in Qatar.',
 };
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 interface Category {
   id: number;

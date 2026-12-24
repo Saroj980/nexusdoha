@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: 'Transit and layover tours, stopover packages, desert safaris, and holidays in Doha, Qatar.',
 };
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 interface PackageItem {
   id: number;
