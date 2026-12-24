@@ -92,9 +92,7 @@ export default function PackageCarousel({ packages }: Props) {
                 Tour Packages
               </span>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', color: 'var(--color-gray-900)', lineHeight: 1.15, marginBottom: '0.75rem' }}>
-                Best Things to Do in{' '}
-                <img src="/hero-banner1.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
-                Doha During Layover, Stopover or Multi-Day Trip
+                Best Things to Do in Doha During Layover, Stopover or Multi-Day Trip
               </h2>
               <div className="swotah-accent-bar mb-4">
                 <span style={{ width: '28px', background: 'var(--color-primary-600)' }} />

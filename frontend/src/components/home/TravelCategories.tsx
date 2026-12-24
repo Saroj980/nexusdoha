@@ -46,9 +46,7 @@ export default function TravelCategories() {
                   marginBottom: '1rem',
                 }}
               >
-                Experiences for{' '}
-                <img src="/herobanner2.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
-                Every Schedule
+                Experiences for Every Schedule
               </h2>
               <p className="text-base text-[#475569] leading-relaxed mb-6">
                 Whether you have 6 hours between flights at Hamad International Airport or 4 days to explore Qatar, pick a format that matches your window.

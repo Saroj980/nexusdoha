@@ -40,9 +40,7 @@ export default function FeaturedCards({ slides }: FeaturedCardsProps) {
           </div>
 
           <h2 className="hero-forge-title">
-            Doha{' '}
-            <img src="/hero-banner1.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
-            Highlights
+            Doha Highlights
           </h2>
 
           <p className="hero-forge-subtitle">

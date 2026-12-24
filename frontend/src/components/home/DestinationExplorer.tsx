@@ -52,9 +52,7 @@ export default function DestinationExplorer({ destinations = [] }: { destination
               Where We Operate
             </span>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.35rem, 4.8vw, 3.35rem)', color: '#061A3A', lineHeight: 1.1, maxWidth: '640px', marginBottom: '1.5rem' }}>
-              Key Districts &amp;{' '}
-              <img src="/hero-banner3.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
-              Landmarks
+              Key Districts &amp; Landmarks
             </h2>
           </div>
           
