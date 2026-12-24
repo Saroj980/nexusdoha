@@ -1,86 +1,76 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, Plane, Calendar } from 'lucide-react';
-import { FadeInUp, ScaleIn } from '@/components/ui/Reveal';
+import { ArrowRight, Plane, Calendar, Clock, ShieldCheck } from 'lucide-react';
+import { FadeInUp } from '@/components/ui/Reveal';
 
 export default function InspirationCTA() {
   return (
-    <section className="section-padding" style={{ position: 'relative', overflow: 'hidden', background: '#FFFFFF' }}>
-      
-      {/* Subtle Corner Gradients */}
-      <div style={{ position: 'absolute', top: '-20%', left: '-10%', width: '60vw', height: '60vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(11,61,145,0.04) 0%, transparent 60%)', filter: 'blur(60px)', zIndex: 0 }} />
-      <div style={{ position: 'absolute', bottom: '-20%', right: '-10%', width: '50vw', height: '50vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 60%)', filter: 'blur(60px)', zIndex: 0 }} />
+    <section className="section-padding" style={{ background: '#FAF8F5', borderTop: '1px solid #E5E0D8' }}>
+      <div className="container">
+        <FadeInUp>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-[#E5E0D8] bg-white p-7 sm:p-12 shadow-sm">
+            {/* Left Editorial Copy */}
+            <div className="lg:col-span-7">
+              <span className="dt-eyebrow-pill mb-4">
+                <span className="dt-eyebrow-dot" />
+                Private Planning Desk
+              </span>
+              <h2
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(2.1rem, 4.2vw, 3.25rem)',
+                  color: '#061A3A',
+                  lineHeight: 1.1,
+                  marginBottom: '1rem',
+                }}
+              >
+                Need a Schedule Built Around Your Flight?
+              </h2>
+              <p className="text-base text-[#475569] leading-relaxed max-w-xl mb-6">
+                Share your arrival time, group size, and places you want to see in Doha. Our local operations team replies with a clear route, vehicle plan, and upfront quote.
+              </p>
 
-      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-        <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-          
-          <ScaleIn>
-            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '64px', height: '64px', borderRadius: '50%', background: 'var(--color-gray-50)', border: '1px solid var(--color-gray-200)', color: 'var(--color-primary-600)', marginBottom: '2rem', boxShadow: '0 10px 25px rgba(0,0,0,0.02)' }}>
-              <Plane size={28} />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div className="flex items-center gap-2.5 text-xs font-semibold text-[#061A3A]">
+                  <Clock className="h-4 w-4 text-[#0B3D91] shrink-0" />
+                  <span>Flight-Timed Pickups</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs font-semibold text-[#061A3A]">
+                  <Calendar className="h-4 w-4 text-[#0B3D91] shrink-0" />
+                  <span>Flexible Rescheduling</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs font-semibold text-[#061A3A]">
+                  <ShieldCheck className="h-4 w-4 text-[#0B3D91] shrink-0" />
+                  <span>24/7 Doha Desk</span>
+                </div>
+              </div>
             </div>
-          </ScaleIn>
 
-          <FadeInUp>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 4rem)', color: 'var(--color-gray-900)', lineHeight: 1.1, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>
-              Request a Custom Tour
-            </h2>
-            <p style={{ color: 'var(--color-gray-600)', fontSize: '1.125rem', lineHeight: 1.6, marginBottom: '3rem', maxWidth: '600px', margin: '0 auto 3rem auto' }}>
-              Your vision, our expertise. Tell us your dates, interests, and group size — we will craft a tailor-made Doha itinerary just for you.
-            </p>
-          </FadeInUp>
-
-          <FadeInUp delay={0.2}>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
-              <Link href="/custom-tour" style={{ textDecoration: 'none' }}>
-                <motion.button 
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  style={{ 
-                    background: 'var(--color-accent-500)', color: '#fff', 
-                    padding: '1.25rem 3rem', borderRadius: '99px', fontSize: '1.125rem', fontWeight: 600,
-                    border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.75rem',
-                    boxShadow: '0 10px 30px rgba(245,166,35,0.25)'
-                  }}
-                >
-                  Request Custom Tour <ArrowRight size={20} />
-                </motion.button>
+            {/* Right Direct Action Card (High-contrast #061A3A on #F5A623 = 9.44:1) */}
+            <div className="lg:col-span-5 rounded-2xl bg-[#061A3A] p-7 sm:p-8 text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5A623] text-[#061A3A] mb-5">
+                <Plane className="h-5 w-5" />
+              </div>
+              <h3
+                style={{ fontFamily: 'var(--font-display)' }}
+                className="text-2xl font-bold text-white mb-2"
+              >
+                Request a Custom Tour
+              </h3>
+              <p className="text-sm text-white/80 leading-relaxed mb-6">
+                For solo layovers, family stopovers, or private group excursions across Doha and Khor Al Adaid.
+              </p>
+              <Link
+                href="/custom-tour"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F5A623] px-6 py-3.5 text-sm font-extrabold text-[#061A3A] hover:bg-[#f7ad4d] transition-colors"
+              >
+                Start Custom Request <ArrowRight size={18} />
               </Link>
             </div>
-          </FadeInUp>
-        </div>
-
-        {/* Floating Abstract Cards */}
-        <motion.div 
-          animate={{ y: [0, -15, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          style={{ position: 'absolute', top: '20%', left: '5%', background: '#fff', padding: '1rem', borderRadius: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.05)', border: '1px solid var(--color-gray-100)', display: 'flex', alignItems: 'center', gap: '1rem' }}
-        >
-          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--color-accent-50)', color: 'var(--color-accent-600)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Calendar size={24} />
           </div>
-          <div>
-            <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-gray-900)' }}>Flexible Dates</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>Free cancellation</div>
-          </div>
-        </motion.div>
-
-        <motion.div 
-          animate={{ y: [0, 15, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          style={{ position: 'absolute', bottom: '15%', right: '5%', background: '#fff', padding: '1rem', borderRadius: '20px', boxShadow: '0 20px 40px rgba(0,0,0,0.05)', border: '1px solid var(--color-gray-100)', display: 'flex', alignItems: 'center', gap: '1rem' }}
-        >
-          <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'var(--color-primary-50)', color: 'var(--color-primary-600)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>24/7</span>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-gray-900)' }}>Local Concierge</div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--color-gray-500)' }}>Always available</div>
-          </div>
-        </motion.div>
-
+        </FadeInUp>
       </div>
     </section>
   );

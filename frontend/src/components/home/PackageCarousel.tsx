@@ -238,10 +238,9 @@ export default function PackageCarousel({ packages }: Props) {
                 {/* Content Area */}
                 <div style={{ padding: '1.35rem 1.5rem 1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', color: 'var(--color-primary-600)', fontWeight: 700, fontSize: '0.8125rem' }}>
-                      <Star size={14} fill="var(--color-accent-500)" color="var(--color-accent-500)" /> 4.9
-                      <span style={{ color: 'var(--color-gray-500)', fontWeight: 400 }}>(Verified)</span>
-                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#0B3D91]">
+                      {pkg.category}
+                    </span>
                     <Heart size={16} className="text-[var(--color-gray-400)] group-hover:text-[var(--color-accent-500)] transition-colors" />
                   </div>
 

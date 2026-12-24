@@ -49,20 +49,13 @@ export default function DestinationExplorer({ destinations = [] }: { destination
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: 'var(--spacing-10)' }}>
             <span className="dt-eyebrow-pill mb-3">
               <span className="dt-eyebrow-dot" />
-              Curated Escapes
+              Where We Operate
             </span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', color: 'var(--color-gray-900)', lineHeight: 1.1, maxWidth: '640px', marginBottom: '1rem' }}>
-              Discover the{' '}
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.35rem, 4.8vw, 3.35rem)', color: '#061A3A', lineHeight: 1.1, maxWidth: '640px', marginBottom: '1.5rem' }}>
+              Key Districts &amp;{' '}
               <img src="/hero-banner3.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
-              Extraordinary
+              Landmarks
             </h2>
-            <div className="swotah-accent-bar mb-6">
-              <span style={{ width: '28px', background: 'var(--color-primary-600)' }} />
-              <span style={{ width: '20px', background: 'var(--color-accent-500)' }} />
-              <span style={{ width: '14px', background: 'var(--color-primary-400)' }} />
-              <span style={{ width: '10px', background: 'var(--color-accent-300)' }} />
-              <span style={{ width: '8px', background: 'var(--color-primary-800)' }} />
-            </div>
           </div>
           
           {/* Elegant Pill Filters */}

@@ -40,13 +40,13 @@ export default function FeaturedCards({ slides }: FeaturedCardsProps) {
           </div>
 
           <h2 className="hero-forge-title">
-            Featured Tour{' '}
+            Doha{' '}
             <img src="/hero-banner1.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
-            Experiences
+            Highlights
           </h2>
 
           <p className="hero-forge-subtitle">
-            Immersive transit &amp; layover tours, premium desert safaris, and seamless MICE corporate travel in Doha.
+            Airport-timed transit tours, desert safaris, and corporate group logistics across Qatar.
           </p>
         </div>
 

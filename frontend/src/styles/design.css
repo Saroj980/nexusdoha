@@ -29,17 +29,17 @@
   --color-accent-800: #744b0c;
   --color-accent-900: #462d07;
 
-  /* Neutral */
-  --color-gray-50:  #ffffff;    /* Pure White */
-  --color-gray-100: #f8fafc;    /* Light Gray */
-  --color-gray-200: #f1f5f9;
-  --color-gray-300: #e2e8f0;
+  /* Neutral — Warm Alabaster & Limestone */
+  --color-gray-50:  #ffffff;
+  --color-gray-100: #faf8f5;
+  --color-gray-200: #f3efe8;
+  --color-gray-300: #e5e0d8;
   --color-gray-400: #cbd5e1;
-  --color-gray-500: #94a3b8;
-  --color-gray-600: #64748b;
-  --color-gray-700: #475569;
-  --color-gray-800: #334155;
-  --color-gray-900: #0f172a;
+  --color-gray-500: #64748b;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1e293b;
+  --color-gray-900: #061a3a;
 
   /* Semantic Colors */
   --color-success: hsl(160, 60%, 40%);
@@ -2662,4 +2662,19 @@ a:hover {
 .dt-ribbon-track-wrap {
   overflow: hidden;
   white-space: nowrap;
+}
+
+
+/* ── Accessibility: Focus Visible & Reduced Motion ── */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swotah-marquee-track,
+  .swotah-marquee-track-reverse,
+  .swotah-ticker-track {
+    animation: none !important;
+  }
 }

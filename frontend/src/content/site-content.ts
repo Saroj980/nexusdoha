@@ -1,9 +1,9 @@
-/** Shared marketing copy — Nexus Doha Tourism Services */
+/** Shared copy — Nexus Doha Tourism Services */
 
 export const BRAND = {
-  tagline: 'Your premier gateway to discovering Doha, Qatar',
+  tagline: 'Doha transit tours, stopovers, and corporate travel in Qatar',
   summary:
-    'Nexus Doha Tourism Services is a premier destination management company in Doha, Qatar — built on deep local expertise and a passion for exceptional hospitality.',
+    'Nexus Doha Tourism Services is a Doha-based destination management company focused on airport layover tours, multi-day stopovers, desert excursions, and corporate group logistics.',
 };
 
 export const TOUR_PACKAGE_FILTERS = [
@@ -17,31 +17,31 @@ export const TOUR_PACKAGE_FILTERS = [
 export const CORE_SERVICES = [
   {
     title: 'Transit & Layover Tours',
-    desc: 'Turn a wait at Hamad International Airport into a mini-adventure. Swift, efficiently timed tours so you never miss your next flight.',
+    desc: 'Timed directly around your Hamad International Airport arrival and boarding window so you see Doha and return with time to spare.',
     href: '/packages?type=transit-8',
     icon: 'plane',
   },
   {
     title: 'Doha City Tours',
-    desc: 'Explore the contrast of old and new — from Souq Waqif to West Bay skyline and The Pearl-Qatar.',
+    desc: 'Guided routes linking Souq Waqif, the Corniche, West Bay, and The Pearl-Qatar in private air-conditioned vehicles.',
     href: '/packages?type=holidays',
     icon: 'landmark',
   },
   {
     title: 'Desert Safaris',
-    desc: 'Dune bashing, camel treks, and the serene inland sea at Khor Al Adaid — an unforgettable Arabian wilderness experience.',
+    desc: '4x4 dune drives, camel stops, and coastal views at Khor Al Adaid—where desert dunes meet the Persian Gulf.',
     href: '/packages?search=desert',
     icon: 'mountain',
   },
   {
     title: 'Stopover Packages',
-    desc: '2–3 day packages combining handpicked accommodation with immersive sightseeing across Qatar.',
+    desc: '2-to-4 day Doha itineraries pairing central hotel stays with scheduled city and desert sightseeing.',
     href: '/packages?type=stopover',
     icon: 'calendar',
   },
   {
-    title: 'Tailor-Made Holidays',
-    desc: 'Your vision, our expertise. Custom itineraries crafted around your interests, budget, and pace.',
+    title: 'Custom Private Itineraries',
+    desc: 'Private schedules built around your flight times, group size, pace, and budget—arranged end to end by our Doha desk.',
     href: '/custom-tour',
     icon: 'sparkles',
   },
@@ -49,47 +49,47 @@ export const CORE_SERVICES = [
 
 export const DIFFERENTIATORS = [
   {
-    title: 'Kids-Friendly Activities',
-    desc: 'Custom family itineraries with engaging, educational stops — museums, theme parks, and interactive experiences.',
-    emoji: '👶',
+    title: 'Family & Kids Routing',
+    desc: 'Paced family itineraries with stops at interactive museums, parks, and waterfront promenades.',
+    emoji: 'family',
   },
   {
-    title: 'Care for Senior Citizens',
-    desc: 'Accessible routing, relaxed pace, minimal walking options, and exceptionally patient, attentive guides.',
-    emoji: '👵',
+    title: 'Senior-Friendly Pacing',
+    desc: 'Minimal-walking routes, comfortable vehicle access, and patient local guides who adjust to your pace.',
+    emoji: 'senior',
   },
   {
-    title: 'Seamless Transfers Included',
-    desc: 'Complimentary pick-up and drop-off from the airport, port, convention centers, or your hotel in Doha.',
-    emoji: '🚗',
+    title: 'Door-to-Door Transfers Included',
+    desc: 'Direct pick-up and drop-off at Hamad International Airport, Doha Port, convention venues, or your hotel.',
+    emoji: 'transfer',
   },
 ];
 
 export const DOHA_ATTRACTIONS = [
-  { name: 'Souq Waqif', desc: 'Vibrant traditional market with spices, falcons, and authentic Qatari culture.' },
-  { name: 'Museum of Islamic Art', desc: 'Architectural masterpiece on the Corniche with world-class collections.' },
-  { name: 'The Pearl-Qatar', desc: 'Luxury island development with Mediterranean-style marinas and dining.' },
-  { name: 'West Bay Skyline', desc: 'Futuristic towers and waterfront promenades in Doha\'s business district.' },
-  { name: 'Katara Cultural Village', desc: 'Arts, amphitheatre, beaches, and cultural festivals by the sea.' },
-  { name: 'National Museum of Qatar', desc: 'Stunning desert rose design telling Qatar\'s story from past to present.' },
-  { name: 'Corniche & Dhow Cruises', desc: 'Scenic waterfront walks and traditional wooden boat experiences.' },
-  { name: 'Khor Al Adaid (Inland Sea)', desc: 'UNESCO-recognized natural reserve where desert meets the sea.' },
-  { name: 'Lusail & Place Vendôme', desc: 'Modern cityscape with luxury shopping and entertainment.' },
-  { name: 'Hamad International Airport', desc: 'Award-winning gateway — perfect starting point for transit tours.' },
+  { name: 'Souq Waqif', desc: 'Traditional open-air market known for spice stalls, falconry shops, and Qatari dining.' },
+  { name: 'Museum of Islamic Art', desc: 'Waterfront museum designed by I. M. Pei on the Doha Corniche.' },
+  { name: 'The Pearl-Qatar', desc: 'Man-made island district with marinas, cafes, and waterfront walkways.' },
+  { name: 'West Bay Skyline', desc: 'Doha’s commercial waterfront district and Corniche promenade.' },
+  { name: 'Katara Cultural Village', desc: 'Coastal arts complex with an amphitheatre, galleries, and public beach.' },
+  { name: 'National Museum of Qatar', desc: 'Jean Nouvel’s desert-rose building tracing Qatar’s history and coastal heritage.' },
+  { name: 'Corniche & Dhow Cruises', desc: 'Evening waterfront walks and traditional wooden dhow boat rides across Doha Bay.' },
+  { name: 'Khor Al Adaid (Inland Sea)', desc: 'Protected tidal inlet in southern Qatar surrounded by high sand dunes.' },
+  { name: 'Lusail & Place Vendôme', desc: 'Modern northern district with waterfront boulevards and shopping.' },
+  { name: 'Hamad International Airport', desc: 'Main arrival hub—starting point for our 8-hour and 12-hour transit tours.' },
 ];
 
 export const MICE_SERVICES = [
   {
     title: 'Meetings & Conferences',
-    desc: 'From intimate board meetings to large international conferences — venue sourcing, AV setup, multilingual coordination, and delegate logistics.',
+    desc: 'Venue sourcing, AV coordination, multilingual hospitality desks, and delegate transport across Doha.',
   },
   {
     title: 'Incentive Travel',
-    desc: 'Bespoke team-building retreats, luxury desert galas, and VIP experiences that reward top performers and build loyalty.',
+    desc: 'Private desert dinners, dhow charters, and group excursions organized for visiting executive teams.',
   },
   {
     title: 'Exhibitions & Events',
-    desc: 'Trade shows, product launches, and expos — participant registration, ground transportation, and seamless event flow.',
+    desc: 'Participant coordination, hotel blocks, and scheduled airport-to-venue shuttles for trade expos.',
   },
 ];
 
@@ -97,32 +97,44 @@ export const TESTIMONIALS = [
   {
     name: 'Sarah Mitchell',
     role: 'Transit traveler, UK',
-    text: 'Had an 11-hour layover and Nexus Doha made every minute count. Picked us up at Hamad Airport, showed us Souq Waqif and the Corniche, and got us back with time to spare. Flawless.',
+    text: 'Had an 11-hour layover and Nexus Doha made every minute count. Picked us up at Hamad Airport, showed us Souq Waqif and the Corniche, and got us back with time to spare.',
     rating: 5,
   },
   {
     name: 'Ahmed Al-Rashid',
     role: 'Corporate client, UAE',
-    text: 'Organized our entire incentive trip for 40 executives. Desert gala dinner, city tour, and seamless logistics. Our team is still talking about it months later.',
+    text: 'Organized our entire incentive trip for 40 executives. Desert gala dinner, city tour, and smooth logistics from airport arrival to departure.',
     rating: 5,
   },
   {
     name: 'Maria Santos',
     role: 'Family traveler, Philippines',
-    text: 'Traveling with elderly parents and young kids seemed daunting until Nexus Doha stepped in. Patient guides, accessible routes, and transfers included. Truly inclusive service.',
+    text: 'Traveling with elderly parents and young kids felt easy with Nexus Doha. Patient guides, accessible routes, and all transfers included.',
     rating: 5,
   },
   {
     name: 'James Chen',
     role: 'Stopover guest, Singapore',
-    text: 'Our 3-day stopover package was perfectly paced — museum visits, desert safari, and a wonderful hotel. Everything was pre-arranged. Highly recommend.',
+    text: 'Our 3-day stopover package was well paced—museum visits, desert safari, and a great hotel. Everything was arranged before we landed.',
     rating: 5,
   },
 ];
 
 export const WHY_NEXUS_STEPS = [
-  { title: 'Deep Local Expertise', desc: 'Decades of collective experience in regional travel, logistics, and tourism — we know Doha inside out.' },
-  { title: 'Meticulous Planning', desc: 'Every detail handled so you can focus on your goals — whether leisure, family, or corporate.' },
-  { title: 'Safety & Comfort', desc: 'Uncompromising safety standards with personalized service for every generation of traveler.' },
-  { title: 'Authentic Connections', desc: 'We don\'t just show you sights — we connect you with the genuine spirit of Qatar.' },
+  {
+    title: 'Flight-Timed Pickups',
+    desc: 'Every transit tour is scheduled around your exact arrival and boarding gates at Hamad International Airport.',
+  },
+  {
+    title: 'Local Doha Guides',
+    desc: 'Licensed drivers and guides who know Doha’s neighborhoods, museum hours, and desert tracks firsthand.',
+  },
+  {
+    title: 'Clear, Upfront Pricing',
+    desc: 'All-inclusive quotes covering vehicle, fuel, guide, and airport transfers with no surprise add-ons.',
+  },
+  {
+    title: 'Direct Support Desk',
+    desc: 'Reach our Doha operations team directly before and during your trip if your flight schedule shifts.',
+  },
 ];

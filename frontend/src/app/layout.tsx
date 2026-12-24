@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { AnimationProvider } from "@/components/providers/AnimationProvider";
 import LenisProvider from "@/components/providers/LenisProvider";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
   variable: "--font-playfair",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Nexus Doha | Premium Tourism & Travel Services",
-  description: "Experience the luxury of Qatar with Nexus Doha. Bespoke tours, desert safaris, and exclusive travel experiences in the heart of the Middle East.",
+  title: "Nexus Doha | Doha Transit Tours, Stopovers & MICE Travel",
+  description:
+    "Doha transit tours from Hamad International Airport, multi-day Qatar stopovers, desert safaris, and corporate MICE logistics.",
 };
 
 export default function RootLayout({
@@ -27,7 +30,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} antialiased`}
+      className={`${jakarta.variable} ${cormorant.variable} antialiased`}
     >
       <body className="layout-body">
         <LenisProvider>
