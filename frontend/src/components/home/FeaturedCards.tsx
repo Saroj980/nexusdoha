@@ -34,19 +34,19 @@ export default function FeaturedCards({ slides }: FeaturedCardsProps) {
         
         {/* Header Block */}
         <div className="hero-forge-header">
-          <div className="hero-forge-badge">
-            <span className="hero-forge-badge-dot" />
+          <div className="dt-eyebrow-pill mb-4">
+            <span className="dt-eyebrow-dot" />
             Nexus Doha Collection
           </div>
-          
+
           <h2 className="hero-forge-title">
-            Featured Tour Experiences.{' '}
-            <span className="hero-forge-emoji">🌴</span>{' '}
-            Amazing, right?
+            Featured Tour{' '}
+            <img src="/hero-banner1.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
+            Experiences
           </h2>
-          
+
           <p className="hero-forge-subtitle">
-            Immersive transit & layover tours, premium desert safaris, and seamless MICE corporate travel in Doha.
+            Immersive transit &amp; layover tours, premium desert safaris, and seamless MICE corporate travel in Doha.
           </p>
         </div>
 

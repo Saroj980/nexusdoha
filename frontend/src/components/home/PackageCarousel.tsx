@@ -87,11 +87,14 @@ export default function PackageCarousel({ packages }: Props) {
         <FadeInUp>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 'var(--spacing-10)', flexWrap: 'wrap', gap: '2rem' }}>
             <div style={{ maxWidth: '720px' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--color-primary-600)', textTransform: 'uppercase', letterSpacing: '0.12em', display: 'block', marginBottom: '0.75rem' }}>
+              <span className="dt-eyebrow-pill mb-3">
+                <span className="dt-eyebrow-dot" />
                 Tour Packages
               </span>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)', color: 'var(--color-gray-900)', lineHeight: 1.15, marginBottom: '0.75rem' }}>
-                Best Things to Do in Doha During Layover, Stopover or Multi-Day Trip
+                Best Things to Do in{' '}
+                <img src="/hero-banner1.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
+                Doha During Layover, Stopover or Multi-Day Trip
               </h2>
               <div className="swotah-accent-bar mb-4">
                 <span style={{ width: '28px', background: 'var(--color-primary-600)' }} />

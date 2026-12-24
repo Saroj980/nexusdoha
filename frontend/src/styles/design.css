@@ -2597,3 +2597,69 @@ a:hover {
 .swotah-tour-card:hover .swotah-tour-card-bar {
   transform: scaleX(1);
 }
+
+
+/* ── DreamsTour-Inspired Inline Pill Headings, Ribbons & Stroked Counters ── */
+.dt-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border-radius: 99px;
+  background: var(--color-primary-50);
+  border: 1px solid var(--color-primary-200);
+  color: var(--color-primary-700);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.dt-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent-500);
+}
+
+.dt-inline-pill-img {
+  display: inline-block;
+  width: 58px;
+  height: 30px;
+  border-radius: 99px;
+  object-fit: cover;
+  vertical-align: middle;
+  margin: 0 0.35rem;
+  border: 2px solid var(--color-accent-400);
+  box-shadow: 0 6px 16px rgba(11, 61, 145, 0.16);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 640px) {
+  .dt-inline-pill-img {
+    width: 44px;
+    height: 24px;
+  }
+}
+
+.dt-stroked-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 166, 35, 0.85);
+  letter-spacing: -0.02em;
+}
+
+.dt-ribbon-band {
+  position: relative;
+  overflow: hidden;
+  padding: 2.25rem 0;
+  background: #ffffff;
+}
+
+.dt-ribbon-track-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}

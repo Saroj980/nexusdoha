@@ -47,11 +47,14 @@ export default function DestinationExplorer({ destinations = [] }: { destination
         
         <FadeInUp>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: 'var(--spacing-10)' }}>
-            <span style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--color-primary-600)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '1rem', display: 'block' }}>
+            <span className="dt-eyebrow-pill mb-3">
+              <span className="dt-eyebrow-dot" />
               Curated Escapes
             </span>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', color: 'var(--color-gray-900)', lineHeight: 1.1, maxWidth: '600px', marginBottom: '1rem' }}>
-              Discover the Extraordinary
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', color: 'var(--color-gray-900)', lineHeight: 1.1, maxWidth: '640px', marginBottom: '1rem' }}>
+              Discover the{' '}
+              <img src="/hero-banner3.jpeg" alt="" aria-hidden="true" className="dt-inline-pill-img" />{' '}
+              Extraordinary
             </h2>
             <div className="swotah-accent-bar mb-6">
               <span style={{ width: '28px', background: 'var(--color-primary-600)' }} />
