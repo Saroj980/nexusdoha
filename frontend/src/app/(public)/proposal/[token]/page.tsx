@@ -191,63 +191,68 @@ export default function ProposalDetailPage() {
     const totalPrice = basePrice; // Proposal value serves as total price
 
     return (
-        <div className="min-h-screen bg-slate-50/50 text-slate-800 font-sans antialiased print:bg-white print:text-black">
+        <div className="min-h-screen bg-[#FAF8F5] text-slate-800 font-sans antialiased print:bg-white print:text-black">
             
             {/* Indexing Protection */}
             <meta name="robots" content="noindex, nofollow" />
 
-            {/* Luxury Cover Header - Different from package detail hero */}
-            <header className="bg-gradient-to-r from-[#0B3D91] via-[#093275] to-slate-900 text-white relative overflow-hidden py-20 px-6 print:py-8 border-b-8 border-b-[#F5A623]">
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-300 via-transparent to-transparent"></div>
+            {/* Proposal Cover Header */}
+            <header
+                style={{ background: 'linear-gradient(155deg, #061A3A 0%, #082d6b 60%, #0B3D91 100%)' }}
+                className="text-white relative overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16 px-6 print:py-8 border-b-4 border-b-[#F5A623]"
+            >
                 <div className="max-w-6xl mx-auto relative z-10 space-y-6">
-                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
-                        <div className="space-y-2">
-                            <span className="inline-flex px-3.5 py-1 rounded-full text-xs font-bold bg-[#F5A623]/25 text-[#F5A623] border border-[#F5A623]/35 tracking-wider uppercase">
+                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6">
+                        <div className="space-y-2.5 max-w-2xl">
+                            <span className="inline-flex px-3.5 py-1 rounded-full text-xs font-bold bg-[#F5A623] text-[#061A3A] tracking-wider uppercase">
                                 Private Digital Travel Plan
                             </span>
-                            <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-                                A Luxury Journey Designed Exclusively for You
+                            <h1
+                                style={{ color: '#ffffff', fontFamily: 'var(--font-display)' }}
+                                className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight"
+                            >
+                                {pkg.name || 'Your Private Doha Itinerary'}
                             </h1>
-                            <p className="text-lg text-slate-300 font-medium">
-                                Prepared for <span className="text-[#F5A623] font-bold">{proposal.customer_name}</span> • Reference #{proposal.id}
+                            <p className="text-base sm:text-lg text-white/85 font-medium">
+                                Prepared for <span className="text-[#F5A623] font-bold">{proposal.customer_name}</span> &bull; Reference #{proposal.id}
                             </p>
                         </div>
-                        <div className="bg-white/10 backdrop-blur-md border border-white/20 px-6 py-4 rounded-2xl flex flex-col items-end self-start">
-                            <span className="text-[10px] text-slate-300 uppercase font-bold tracking-wider">Total Value</span>
+                        <div className="bg-[#061A3A]/75 border border-white/20 px-6 py-4 rounded-2xl flex flex-col items-start md:items-end self-start shrink-0">
+                            <span className="text-[10px] text-white/75 uppercase font-bold tracking-wider">Total Value</span>
                             <span className="text-3xl font-extrabold text-[#F5A623]">QAR {totalPrice.toLocaleString()}</span>
-                            <span className="text-[10px] text-slate-400">{travellersCount} guest(s) • {accommodationTier} Class</span>
+                            <span className="text-xs text-white/75">{travellersCount} guest(s) &bull; {accommodationTier} Class</span>
                         </div>
                     </div>
 
-                    {/* Quick Specs strip (Branded colored icons) */}
+                    {/* Quick Specs strip */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-white/15">
                         <div className="flex items-center gap-3">
-                            <div className="p-2 bg-[#F5A623]/10 text-[#F5A623] rounded-xl"><Clock size={16} /></div>
+                            <div className="p-2.5 bg-[#F5A623]/15 text-[#F5A623] rounded-xl"><Clock size={16} /></div>
                             <div>
-                                <div className="text-[10px] text-slate-400 uppercase font-bold">Duration</div>
-                                <div className="text-sm font-bold">{pkg.duration} {pkg.duration_type || 'Days'}</div>
+                                <div className="text-[10px] text-white/65 uppercase font-bold">Duration</div>
+                                <div className="text-sm font-bold text-white">{pkg.duration} {pkg.duration_type || 'Days'}</div>
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
-                            <div className="p-2 bg-blue-500/10 text-blue-400 rounded-xl"><Calendar size={16} /></div>
+                            <div className="p-2.5 bg-white/10 text-[#F5A623] rounded-xl"><Calendar size={16} /></div>
                             <div>
-                                <div className="text-[10px] text-slate-400 uppercase font-bold">Planned Travel Date</div>
-                                <div className="text-sm font-bold">
+                                <div className="text-[10px] text-white/65 uppercase font-bold">Planned Travel Date</div>
+                                <div className="text-sm font-bold text-white">
                                     {proposal.booking_date ? new Date(proposal.booking_date).toLocaleDateString("en-US", { month: 'long', day: 'numeric', year: 'numeric' }) : "Flexible"}
                                 </div>
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
-                            <div className="p-2 bg-purple-500/10 text-purple-400 rounded-xl"><Compass size={16} /></div>
+                            <div className="p-2.5 bg-white/10 text-[#F5A623] rounded-xl"><Compass size={16} /></div>
                             <div>
-                                <div className="text-[10px] text-slate-400 uppercase font-bold">Destination</div>
-                                <div className="text-sm font-bold truncate max-w-[140px]">{proposal.destination || pkg.country?.name || "Doha, Qatar"}</div>
+                                <div className="text-[10px] text-white/65 uppercase font-bold">Destination</div>
+                                <div className="text-sm font-bold text-white truncate max-w-[140px]">{proposal.destination || pkg.country?.name || "Doha, Qatar"}</div>
                             </div>
                         </div>
                         <div className="flex items-center gap-3">
-                            <div className="p-2 bg-emerald-500/10 text-emerald-400 rounded-xl"><Shield size={16} /></div>
+                            <div className="p-2.5 bg-emerald-500/15 text-emerald-400 rounded-xl"><Shield size={16} /></div>
                             <div>
-                                <div className="text-[10px] text-slate-400 uppercase font-bold">Proposal Status</div>
+                                <div className="text-[10px] text-white/65 uppercase font-bold">Proposal Status</div>
                                 <div className="text-sm font-bold uppercase text-emerald-400">{proposal.status.replace("_", " ")}</div>
                             </div>
                         </div>
@@ -302,23 +307,23 @@ export default function ProposalDetailPage() {
                     <div className="lg:col-span-2 space-y-8">
                         
                         {/* Welcome Letter Block */}
-                        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-[0_4px_12px_rgba(0,0,0,0.01)] relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-2 h-full bg-[#0B3D91]"></div>
-                            <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2 mb-4">
-                                <Compass className="w-5 h-5 text-[#0B3D91]" /> Tailored Journey Concept
+                        <div className="bg-white border border-[#E5E0D8] rounded-2xl p-7 sm:p-8 shadow-xs relative overflow-hidden">
+                            <div className="absolute top-0 left-0 w-1.5 h-full bg-[#0B3D91]"></div>
+                            <h2 style={{ fontFamily: 'var(--font-display)' }} className="text-2xl font-bold text-[#061A3A] flex items-center gap-2.5 mb-3">
+                                <Compass className="w-5 h-5 text-[#0B3D91]" /> Trip Notes &amp; Concept
                             </h2>
-                            <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-line italic pl-2 border-l border-slate-100">
-                                "{proposal.notes || "We are delighted to present this customized digital travel plan. Every aspect of this itinerary has been curated to match your requests, blending premium leisure, cultural discovery, and comfort."}"
+                            <p className="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line pl-3 border-l-2 border-[#E5E0D8]">
+                                {proposal.notes || "Here is your custom Doha itinerary, planned around your travel dates, group size, and preferred pace with private transfers included."}
                             </p>
                         </div>
 
                         {/* Destination overview */}
-                        <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-[0_4px_12px_rgba(0,0,0,0.01)] space-y-4">
-                            <h3 className="text-lg font-extrabold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
-                                <MapPin size={16} className="text-[#F5A623]" /> Journey Overview
+                        <div className="bg-white border border-[#E5E0D8] rounded-2xl p-7 sm:p-8 shadow-xs space-y-4">
+                            <h3 style={{ fontFamily: 'var(--font-display)' }} className="text-xl font-bold text-[#061A3A] pb-3 border-b border-[#E5E0D8] flex items-center gap-2">
+                                <MapPin size={18} className="text-[#F5A623]" /> Journey Overview
                             </h3>
-                            <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-line">
-                                {pkg.overview || "Your private vacation itinerary is set in the luxury heart of Doha, Qatar. Experience guided desert safaris, exclusive resort accommodations, VIP wellness escapes, and private yacht cruises."}
+                            <p className="text-slate-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                                {pkg.overview || "Your private Qatar itinerary covers Doha's key cultural districts, guided desert drives, and comfortable transfers coordinated by our local team."}
                             </p>
                         </div>
 
