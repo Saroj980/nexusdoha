@@ -179,16 +179,53 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
     setGallery([]);
   };
 
-  const handleNext = async () => {
+  const validateCurrentStep = (): boolean => {
     if (step === 1) {
-      if (!form.name || !form.country_id || !form.region_id || !form.category_id) {
+      if (!form.name.trim() || !form.country_id || !form.region_id || !form.category_id) {
         showToast("Please fill in Package Name, Category, Country, and Destination.");
-        return;
+        return false;
+      }
+      const dur = parseInt(form.duration, 10);
+      if (!form.duration || Number.isNaN(dur) || dur < 1) {
+        showToast("Please enter a valid Duration (at least 1).");
+        return false;
       }
     }
+    if (step === 3) {
+      const price = parseFloat(form.price);
+      if (form.price === "" || Number.isNaN(price) || price < 0) {
+        showToast("Please enter a valid Adult Price (0 or greater).");
+        return false;
+      }
+    }
+    if (step === 5) {
+      const maxBytes = 5 * 1024 * 1024;
+      if (image && image.size > maxBytes) {
+        showToast(`Cover image "${image.name}" exceeds 5 MB. Please remove it or choose a smaller file.`);
+        return false;
+      }
+      const oversized = gallery.find(f => f.size > maxBytes);
+      if (oversized) {
+        showToast(`Gallery image "${oversized.name}" exceeds 5 MB. Please remove it or choose a smaller file.`);
+        return false;
+      }
+    }
+    if (step === 7) {
+      const incompleteFaq = form.faqs.find(f => !f.question.trim() || !f.answer.trim());
+      if (incompleteFaq) {
+        showToast("Please fill in both Question and Answer for all FAQs (or remove empty ones).");
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const handleNext = async () => {
+    if (!validateCurrentStep()) return;
+
     if (step <= 3 || step >= 5) {
       const id = await savePackage();
-      if (!id && !packageId && step === 1) return;
+      if (!id) return;
     }
     if (step === 4 && !packageId) {
       const id = await savePackage();
