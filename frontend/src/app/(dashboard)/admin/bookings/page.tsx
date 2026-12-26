@@ -42,6 +42,17 @@ export default function AdminBookingsPage() {
     fetchBookings();
   }, [statusFilter]);
 
+  useEffect(() => {
+    if (selectedBooking) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedBooking]);
+
   const fetchBookings = async () => {
     setLoading(true);
     setError('');
@@ -291,11 +302,18 @@ export default function AdminBookingsPage() {
 
       {/* Admin Booking Detail Modal */}
       {selectedBooking && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col max-h-[90vh]">
+        <div
+          data-lenis-prevent
+          onClick={() => setSelectedBooking(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overscroll-contain"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white w-full max-w-2xl rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col max-h-[90vh]"
+          >
             
             {/* Modal Header */}
-            <div className="flex justify-between items-center px-6 py-5 border-b border-gray-100">
+            <div className="flex justify-between items-center px-6 py-5 border-b border-gray-100 shrink-0">
               <div>
                 <h3 className="text-lg font-bold text-gray-900">Booking Request Details</h3>
                 <p className="text-xs text-slate-700 mt-0.5">Reference ID: #{selectedBooking.id}</p>
@@ -309,7 +327,10 @@ export default function AdminBookingsPage() {
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 overflow-y-auto space-y-6">
+            <div
+              data-lenis-prevent
+              className="p-6 overflow-y-auto overscroll-contain flex-1 min-h-0 space-y-6"
+            >
               
               {/* Status Banner */}
               <div className={`p-4 rounded-2xl border flex gap-3 items-center ${getStatusBadgeClass(selectedBooking.status)}`}>

@@ -31,7 +31,10 @@ export function Modal({ isOpen, onClose, title, children, width = 'md' }: ModalP
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-0">
+        <div
+            data-lenis-prevent
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-0 overscroll-contain"
+        >
             <div
                 className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
                 onClick={onClose}
@@ -51,7 +54,7 @@ export function Modal({ isOpen, onClose, title, children, width = 'md' }: ModalP
                         <X className="h-5 w-5" aria-hidden="true" />
                     </button>
                 </div>
-                <div className="px-4 py-5 sm:p-6">
+                <div className="px-4 py-5 sm:p-6 max-h-[80vh] overflow-y-auto overscroll-contain">
                     {children}
                 </div>
             </div>
