@@ -65,7 +65,8 @@ export function Sidebar({ open, setOpen }: { open: boolean; setOpen: (val: boole
             )}
 
             <aside
-                className={`admin-sidebar fixed inset-y-0 left-0 z-30 w-64 transform transition-transform duration-300 lg:static lg:translate-x-0 h-screen ${
+                data-lenis-prevent
+                className={`admin-sidebar fixed inset-y-0 left-0 z-30 w-64 transform transition-transform duration-300 lg:static lg:translate-x-0 h-screen overscroll-contain ${
                     open ? 'translate-x-0' : '-translate-x-full'
                 } flex flex-col`}
             >
@@ -89,7 +90,10 @@ export function Sidebar({ open, setOpen }: { open: boolean; setOpen: (val: boole
                     </button>
                 </div>
 
-                <div className="flex-1 overflow-y-auto py-4 space-y-5">
+                <div
+                    data-lenis-prevent
+                    className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-4 space-y-5"
+                >
                     {MENU_GROUPS.map((group) => (
                         <div key={group.label}>
                             <p className="px-5 mb-2 text-[0.65rem] font-bold uppercase tracking-widest text-[var(--color-primary-700)]">
