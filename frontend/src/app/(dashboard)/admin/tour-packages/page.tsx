@@ -183,9 +183,9 @@ export default function TourPackagesPage() {
             <div className="admin-section mb-6">
                 <div className="admin-section-body">
                 <form onSubmit={handleSearchSubmit} className="flex flex-col gap-4">
-                    <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
+                    <div className="flex flex-col xl:flex-row gap-3 xl:items-center justify-between">
                         {/* Search Input */}
-                        <div className="relative w-full lg:w-1/3">
+                        <div className="relative w-full xl:w-72 shrink-0">
                             <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                 <Search className="h-5 w-5 admin-input-icon" />
                             </span>
@@ -199,7 +199,7 @@ export default function TourPackagesPage() {
                         </div>
 
                         {/* Dropdowns */}
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 w-full lg:w-auto">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full xl:flex-1">
                             <select
                                 value={countryId}
                                 onChange={(e) => { setCountryId(e.target.value); setPage(1); }}
@@ -430,6 +430,7 @@ export default function TourPackagesPage() {
                             >
                                 <option value={5}>5</option>
                                 <option value={10}>10</option>
+                                <option value={12}>12</option>
                                 <option value={20}>20</option>
                                 <option value={50}>50</option>
                             </select>

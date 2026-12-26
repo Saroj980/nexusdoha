@@ -3,21 +3,33 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { Map } from "lucide-react";
+import MasterDataModal from "@/components/dashboard/MasterDataModal";
 
 type Region = {
     id: number;
-    country: { name: string };
+    country_id?: number;
+    country: { id?: number; name: string };
     name: string;
     slug: string;
     status: boolean;
 };
 
+type CountryOption = { id: number; name: string };
+
 export default function RegionsPage() {
     const [regions, setRegions] = useState<Region[]>([]);
+    const [countries, setCountries] = useState<CountryOption[]>([]);
     const [loading, setLoading] = useState(true);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [editing, setEditing] = useState<Region | null>(null);
+    const [saving, setSaving] = useState(false);
+    const [formError, setFormError] = useState<string | null>(null);
 
     useEffect(() => {
         fetchRegions();
+        apiFetch<{ data: { data: CountryOption[] } }>("/admin/countries")
+            .then((res) => setCountries(res.data?.data || []))
+            .catch(console.error);
     }, []);
 
     const fetchRegions = async () => {
@@ -51,6 +63,47 @@ export default function RegionsPage() {
         }
     };
 
+    const openCreate = () => {
+        setEditing(null);
+        setFormError(null);
+        setModalOpen(true);
+    };
+
+    const openEdit = (region: Region) => {
+        setEditing(region);
+        setFormError(null);
+        setModalOpen(true);
+    };
+
+    const handleSave = async (values: Record<string, string | boolean>) => {
+        setSaving(true);
+        setFormError(null);
+        try {
+            const payload = {
+                name: String(values.name || "").trim(),
+                country_id: Number(values.country_id),
+                status: Boolean(values.status),
+            };
+            if (editing) {
+                await apiFetch(`/admin/regions/${editing.id}`, {
+                    method: "PUT",
+                    body: JSON.stringify(payload),
+                });
+            } else {
+                await apiFetch("/admin/regions", {
+                    method: "POST",
+                    body: JSON.stringify(payload),
+                });
+            }
+            setModalOpen(false);
+            fetchRegions();
+        } catch (error: any) {
+            setFormError(error?.message || "Failed to save region.");
+        } finally {
+            setSaving(false);
+        }
+    };
+
     return (
         <div className="admin-page">
             <div className="admin-page-header">
@@ -61,7 +114,7 @@ export default function RegionsPage() {
                     </div>
                     <p className="admin-page-subtitle">Manage geographic regions.</p>
                 </div>
-                <button className="admin-btn-primary">+ Add Region</button>
+                <button type="button" onClick={openCreate} className="admin-btn-primary">+ Add Region</button>
             </div>
 
             <div className="admin-table-wrap">
@@ -106,7 +159,7 @@ export default function RegionsPage() {
                                         </button>
                                     </td>
                                     <td className="text-right">
-                                        <button className="text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)] mr-4 transition-colors font-medium">Edit</button>
+                                        <button type="button" onClick={() => openEdit(region)} className="text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)] mr-4 transition-colors font-medium">Edit</button>
                                         <button onClick={() => deleteRegion(region.id)} className="text-[var(--color-error)] hover:opacity-80 transition-colors font-medium">
                                             Delete
                                         </button>
@@ -117,6 +170,32 @@ export default function RegionsPage() {
                     </tbody>
                 </table>
             </div>
+
+            <MasterDataModal
+                open={modalOpen}
+                title={editing ? "Edit Region" : "Add Region"}
+                fields={[
+                    {
+                        name: "country_id",
+                        label: "Country",
+                        type: "select",
+                        required: true,
+                        placeholder: "Select Country",
+                        options: countries.map((c) => ({ value: c.id, label: c.name })),
+                    },
+                    { name: "name", label: "Region Name", required: true, placeholder: "Doha" },
+                    { name: "status", label: "Active", type: "checkbox" },
+                ]}
+                initialValues={{
+                    country_id: String(editing?.country_id || editing?.country?.id || ""),
+                    name: editing?.name || "",
+                    status: editing ? Boolean(editing.status) : true,
+                }}
+                saving={saving}
+                error={formError}
+                onClose={() => setModalOpen(false)}
+                onSubmit={handleSave}
+            />
         </div>
     );
 }

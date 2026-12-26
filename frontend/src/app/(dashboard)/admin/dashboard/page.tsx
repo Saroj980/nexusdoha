@@ -40,7 +40,8 @@ interface BookingItem {
 interface PackageItem {
     id: number;
     name: string;
-    status?: string;
+    status?: boolean | string;
+    visibility?: string;
     is_featured?: boolean;
     price?: string | number;
     duration?: number;
@@ -131,7 +132,7 @@ export default function AdminDashboardPage() {
             .filter((b) => b.status === 'confirmed' || b.status === 'completed')
             .reduce((sum, b) => sum + (Number(b.total_price) || 0), 0);
 
-        const publishedPackages = packages.filter((p) => p.status === 'published').length;
+        const publishedPackages = packages.filter((p) => p.visibility === 'public' && Boolean(p.status)).length;
         const approvedProposals = proposals.filter((p) => p.status === 'approved').length;
 
         return {
@@ -504,11 +505,11 @@ export default function AdminDashboardPage() {
                         <table className="w-full text-left text-sm">
                             <thead className="bg-[var(--color-gray-100)] text-[11px] font-semibold uppercase tracking-wider text-[var(--color-gray-600)]">
                                 <tr>
-                                    <th className="px-5 py-3">Traveler</th>
-                                    <th className="px-5 py-3">Tour Package</th>
-                                    <th className="px-5 py-3">Date</th>
-                                    <th className="px-5 py-3">Total</th>
-                                    <th className="px-5 py-3">Status</th>
+                                    <th className="px-3.5 py-3">Traveler</th>
+                                    <th className="px-3.5 py-3">Tour Package</th>
+                                    <th className="px-3.5 py-3">Date</th>
+                                    <th className="px-3.5 py-3">Total</th>
+                                    <th className="px-3.5 py-3">Status</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-[var(--color-gray-200)]">
@@ -532,11 +533,11 @@ export default function AdminDashboardPage() {
                                         };
                                         return (
                                             <tr key={booking.id} className="hover:bg-[var(--color-primary-50)]/40 transition-colors">
-                                                <td className="px-5 py-3.5">
-                                                    <p className="text-xs font-semibold text-[var(--color-gray-900)]">
+                                                <td className="px-3.5 py-3 max-w-[160px]">
+                                                    <p className="text-xs font-semibold text-[var(--color-gray-900)] truncate">
                                                         {booking.customer_name}
                                                     </p>
-                                                    <p className="text-[11px] text-[var(--color-gray-500)]">
+                                                    <p className="text-[11px] text-[var(--color-gray-500)] truncate">
                                                         {booking.customer_email}
                                                     </p>
                                                 </td>

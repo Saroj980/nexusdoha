@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { Globe } from "lucide-react";
+import MasterDataModal from "@/components/dashboard/MasterDataModal";
 
 type Country = {
     id: number;
@@ -15,6 +16,10 @@ type Country = {
 export default function CountriesPage() {
     const [countries, setCountries] = useState<Country[]>([]);
     const [loading, setLoading] = useState(true);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [editing, setEditing] = useState<Country | null>(null);
+    const [saving, setSaving] = useState(false);
+    const [formError, setFormError] = useState<string | null>(null);
 
     useEffect(() => {
         fetchCountries();
@@ -51,6 +56,47 @@ export default function CountriesPage() {
         }
     };
 
+    const openCreate = () => {
+        setEditing(null);
+        setFormError(null);
+        setModalOpen(true);
+    };
+
+    const openEdit = (country: Country) => {
+        setEditing(country);
+        setFormError(null);
+        setModalOpen(true);
+    };
+
+    const handleSave = async (values: Record<string, string | boolean>) => {
+        setSaving(true);
+        setFormError(null);
+        try {
+            const payload = {
+                name: String(values.name || "").trim(),
+                code: String(values.code || "").trim().toUpperCase(),
+                status: Boolean(values.status),
+            };
+            if (editing) {
+                await apiFetch(`/admin/countries/${editing.id}`, {
+                    method: "PUT",
+                    body: JSON.stringify(payload),
+                });
+            } else {
+                await apiFetch("/admin/countries", {
+                    method: "POST",
+                    body: JSON.stringify(payload),
+                });
+            }
+            setModalOpen(false);
+            fetchCountries();
+        } catch (error: any) {
+            setFormError(error?.message || "Failed to save country.");
+        } finally {
+            setSaving(false);
+        }
+    };
+
     return (
         <div className="admin-page">
             <div className="admin-page-header">
@@ -61,7 +107,7 @@ export default function CountriesPage() {
                     </div>
                     <p className="admin-page-subtitle">Manage platform countries.</p>
                 </div>
-                <button className="admin-btn-primary">+ Add Country</button>
+                <button type="button" onClick={openCreate} className="admin-btn-primary">+ Add Country</button>
             </div>
 
             <div className="admin-table-wrap">
@@ -106,7 +152,7 @@ export default function CountriesPage() {
                                         </button>
                                     </td>
                                     <td className="text-right">
-                                        <button className="text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)] mr-4 transition-colors font-medium">Edit</button>
+                                        <button type="button" onClick={() => openEdit(country)} className="text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)] mr-4 transition-colors font-medium">Edit</button>
                                         <button onClick={() => deleteCountry(country.id)} className="text-[var(--color-error)] hover:opacity-80 transition-colors font-medium">
                                             Delete
                                         </button>
@@ -117,6 +163,25 @@ export default function CountriesPage() {
                     </tbody>
                 </table>
             </div>
+
+            <MasterDataModal
+                open={modalOpen}
+                title={editing ? "Edit Country" : "Add Country"}
+                fields={[
+                    { name: "name", label: "Country Name", required: true, placeholder: "Qatar" },
+                    { name: "code", label: "Country Code", required: true, placeholder: "QA", maxLength: 10, autoUppercase: true },
+                    { name: "status", label: "Active", type: "checkbox" },
+                ]}
+                initialValues={{
+                    name: editing?.name || "",
+                    code: editing?.code || "",
+                    status: editing ? Boolean(editing.status) : true,
+                }}
+                saving={saving}
+                error={formError}
+                onClose={() => setModalOpen(false)}
+                onSubmit={handleSave}
+            />
         </div>
     );
 }

@@ -114,7 +114,7 @@ export default function TourPackageCard({ pkg, onToggleStatus, onDelete }: Props
         </div>
 
         <div className="flex flex-wrap gap-3 mt-3 text-xs text-[var(--color-gray-600)]">
-          <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{pkg.duration} {pkg.duration_type === 'hours' ? 'hrs' : 'days'}</span>
+          <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{pkg.duration} {pkg.duration_type === 'hours' ? (pkg.duration === 1 ? 'hr' : 'hrs') : (pkg.duration === 1 ? 'day' : 'days')}</span>
           <span className="flex items-center gap-1 font-semibold text-[var(--color-primary-700)]"><DollarSign className="w-3 h-3" />{Number(pkg.price).toLocaleString()}</span>
           {pkg.average_rating != null && pkg.average_rating > 0 && (
             <span className="flex items-center gap-1"><Star className="w-3 h-3 text-[var(--color-accent-500)]" />{pkg.average_rating}</span>

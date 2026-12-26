@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
 import { Tags } from "lucide-react";
+import MasterDataModal from "@/components/dashboard/MasterDataModal";
 
 type Category = {
     id: number;
     name: string;
     slug: string;
+    parent_id?: number | null;
     parent?: { name: string };
     status: boolean;
 };
@@ -15,6 +17,10 @@ type Category = {
 export default function CategoriesPage() {
     const [categories, setCategories] = useState<Category[]>([]);
     const [loading, setLoading] = useState(true);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [editing, setEditing] = useState<Category | null>(null);
+    const [saving, setSaving] = useState(false);
+    const [formError, setFormError] = useState<string | null>(null);
 
     useEffect(() => {
         fetchCategories();
@@ -51,6 +57,47 @@ export default function CategoriesPage() {
         }
     };
 
+    const openCreate = () => {
+        setEditing(null);
+        setFormError(null);
+        setModalOpen(true);
+    };
+
+    const openEdit = (cat: Category) => {
+        setEditing(cat);
+        setFormError(null);
+        setModalOpen(true);
+    };
+
+    const handleSave = async (values: Record<string, string | boolean>) => {
+        setSaving(true);
+        setFormError(null);
+        try {
+            const payload = {
+                name: String(values.name || "").trim(),
+                parent_id: values.parent_id ? Number(values.parent_id) : null,
+                status: Boolean(values.status),
+            };
+            if (editing) {
+                await apiFetch(`/admin/categories/${editing.id}`, {
+                    method: "PUT",
+                    body: JSON.stringify(payload),
+                });
+            } else {
+                await apiFetch("/admin/categories", {
+                    method: "POST",
+                    body: JSON.stringify(payload),
+                });
+            }
+            setModalOpen(false);
+            fetchCategories();
+        } catch (error: any) {
+            setFormError(error?.message || "Failed to save category.");
+        } finally {
+            setSaving(false);
+        }
+    };
+
     return (
         <div className="admin-page">
             <div className="admin-page-header">
@@ -61,7 +108,7 @@ export default function CategoriesPage() {
                     </div>
                     <p className="admin-page-subtitle">Manage system categories.</p>
                 </div>
-                <button className="admin-btn-primary">+ Add Category</button>
+                <button type="button" onClick={openCreate} className="admin-btn-primary">+ Add Category</button>
             </div>
 
             <div className="admin-table-wrap">
@@ -106,7 +153,7 @@ export default function CategoriesPage() {
                                         </button>
                                     </td>
                                     <td className="text-right">
-                                        <button className="text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)] mr-4 transition-colors font-medium">Edit</button>
+                                        <button type="button" onClick={() => openEdit(cat)} className="text-[var(--color-primary-600)] hover:text-[var(--color-primary-800)] mr-4 transition-colors font-medium">Edit</button>
                                         <button onClick={() => deleteCategory(cat.id)} className="text-[var(--color-error)] hover:opacity-80 transition-colors font-medium">
                                             Delete
                                         </button>
@@ -117,6 +164,33 @@ export default function CategoriesPage() {
                     </tbody>
                 </table>
             </div>
+
+            <MasterDataModal
+                open={modalOpen}
+                title={editing ? "Edit Category" : "Add Category"}
+                fields={[
+                    { name: "name", label: "Category Name", required: true, placeholder: "Adventure Tours" },
+                    {
+                        name: "parent_id",
+                        label: "Parent Category",
+                        type: "select",
+                        placeholder: "None (Root Category)",
+                        options: categories
+                            .filter((c) => !editing || c.id !== editing.id)
+                            .map((c) => ({ value: c.id, label: c.name })),
+                    },
+                    { name: "status", label: "Active", type: "checkbox" },
+                ]}
+                initialValues={{
+                    name: editing?.name || "",
+                    parent_id: editing?.parent_id ? String(editing.parent_id) : "",
+                    status: editing ? Boolean(editing.status) : true,
+                }}
+                saving={saving}
+                error={formError}
+                onClose={() => setModalOpen(false)}
+                onSubmit={handleSave}
+            />
         </div>
     );
 }

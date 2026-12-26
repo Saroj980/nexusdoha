@@ -233,29 +233,29 @@ export default function AdminCustomizeBookingsPage() {
                     <div className="flex bg-white rounded-xl p-1 border border-slate-200 shadow-sm">
                         <button 
                             onClick={() => setViewMode("kanban")}
-                            className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg transition-all ${
+                            className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
                                 viewMode === "kanban" 
                                     ? "bg-[#0B3D91] text-white shadow-md shadow-[#0B3D91]/20" 
                                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                             }`}
                         >
-                            <KanbanSquare size={14} /> Board View
+                            <KanbanSquare size={14} className="shrink-0" /> Board View
                         </button>
                         <button 
                             onClick={() => setViewMode("table")}
-                            className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg transition-all ${
+                            className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg transition-all whitespace-nowrap ${
                                 viewMode === "table" 
                                     ? "bg-[#0B3D91] text-white shadow-md shadow-[#0B3D91]/20" 
                                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
                             }`}
                         >
-                            <Table size={14} /> Table View
+                            <Table size={14} className="shrink-0" /> Table View
                         </button>
                     </div>
                     
                     <Link href="/admin/proposals/create">
-                        <button className="bg-[#0B3D91] hover:bg-[#093275] transition-all transform hover:-translate-y-0.5 text-white text-sm px-5 py-2.5 rounded-xl shadow-[0_4px_20px_rgba(11,61,145,0.25)] flex items-center gap-2 font-semibold">
-                            <Plus size={16} /> Customize Booking
+                        <button className="bg-[#0B3D91] hover:bg-[#093275] transition-all transform hover:-translate-y-0.5 text-white text-sm px-5 py-2.5 rounded-xl shadow-[0_4px_20px_rgba(11,61,145,0.25)] flex items-center gap-2 font-semibold whitespace-nowrap">
+                            <Plus size={16} className="shrink-0" /> Customize Booking
                         </button>
                     </Link>
                 </div>
@@ -330,7 +330,7 @@ export default function AdminCustomizeBookingsPage() {
                         <div className="space-y-1">
                             <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Avg Proposal Value</span>
                             <div className="text-2xl font-black text-slate-900 tracking-tight transition-transform duration-300 group-hover:scale-105 origin-left">
-                                QAR {analytics.average_proposal_value.toLocaleString()}
+                                QAR {Number(analytics.average_proposal_value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
                         </div>
                         <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:rotate-6">

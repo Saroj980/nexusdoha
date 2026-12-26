@@ -212,44 +212,44 @@ export default function AdminBookingsPage() {
               <table className="min-w-full divide-y divide-gray-200 text-left">
                 <thead>
                   <tr className="bg-gray-50">
-                    <th className="px-6 py-4 text-xs font-bold text-slate-800 uppercase tracking-wider">Ref ID</th>
-                    <th className="px-6 py-4 text-xs font-bold text-slate-800 uppercase tracking-wider">Customer Info</th>
-                    <th className="px-6 py-4 text-xs font-bold text-slate-800 uppercase tracking-wider">Tour Package</th>
-                    <th className="px-6 py-4 text-xs font-bold text-slate-800 uppercase tracking-wider">Travel Date</th>
-                    <th className="px-6 py-4 text-xs font-bold text-slate-800 uppercase tracking-wider">Guests</th>
-                    <th className="px-6 py-4 text-xs font-bold text-slate-800 uppercase tracking-wider">Total Price</th>
-                    <th className="px-6 py-4 text-xs font-bold text-slate-800 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-4 text-right text-xs font-bold text-slate-800 uppercase tracking-wider">Actions</th>
+                    <th className="px-3.5 py-3 text-xs font-bold text-slate-800 uppercase tracking-wider">Ref</th>
+                    <th className="px-3.5 py-3 text-xs font-bold text-slate-800 uppercase tracking-wider">Customer</th>
+                    <th className="px-3.5 py-3 text-xs font-bold text-slate-800 uppercase tracking-wider">Package</th>
+                    <th className="px-3.5 py-3 text-xs font-bold text-slate-800 uppercase tracking-wider">Date</th>
+                    <th className="px-3 py-3 text-xs font-bold text-slate-800 uppercase tracking-wider">Pax</th>
+                    <th className="px-3.5 py-3 text-xs font-bold text-slate-800 uppercase tracking-wider">Total</th>
+                    <th className="px-3.5 py-3 text-xs font-bold text-slate-800 uppercase tracking-wider">Status</th>
+                    <th className="px-3.5 py-3 text-right text-xs font-bold text-slate-800 uppercase tracking-wider">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-150">
                   {bookings.map((booking) => (
                     <tr key={booking.id} className="hover:bg-gray-50/50 transition">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">
+                      <td className="px-3.5 py-3 whitespace-nowrap text-xs font-bold text-gray-900">
                         #{booking.id}
                       </td>
-                      <td className="px-6 py-4 max-w-[200px] truncate">
-                        <div className="text-sm font-bold text-gray-900">{booking.customer_name}</div>
-                        <div className="text-xs text-slate-700">{booking.customer_email}</div>
+                      <td className="px-3.5 py-3 max-w-[165px] truncate">
+                        <div className="text-xs font-bold text-gray-900 truncate">{booking.customer_name}</div>
+                        <div className="text-[11px] text-slate-700 truncate">{booking.customer_email}</div>
                       </td>
-                      <td className="px-6 py-4 text-sm font-semibold text-gray-900">
+                      <td className="px-3.5 py-3 text-xs font-semibold text-gray-900 max-w-[160px] truncate">
                         {booking.tour_package?.name || 'Custom Package'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-900">
+                      <td className="px-3.5 py-3 whitespace-nowrap text-xs text-slate-900">
                         {booking.booking_date.substring(0, 10)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">
+                      <td className="px-3.5 py-3 whitespace-nowrap text-xs font-semibold text-gray-900">
                         {booking.number_of_travellers}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">
+                      <td className="px-3.5 py-3 whitespace-nowrap text-xs font-bold text-gray-900">
                         ${parseFloat(booking.total_price).toLocaleString()}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex px-3 py-1 rounded-full text-xs font-bold border ${getStatusBadgeClass(booking.status)}`}>
+                      <td className="px-3.5 py-3 whitespace-nowrap">
+                        <span className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getStatusBadgeClass(booking.status)}`}>
                           {booking.status.toUpperCase()}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm space-x-1">
+                      <td className="px-3.5 py-3 whitespace-nowrap text-right text-xs space-x-1">
                         <button
                           onClick={() => setSelectedBooking(booking)}
                           className="text-xs font-bold bg-white border border-slate-400 text-slate-900 px-2.5 py-1.5 rounded-lg hover:bg-gray-100 transition shadow-sm"
