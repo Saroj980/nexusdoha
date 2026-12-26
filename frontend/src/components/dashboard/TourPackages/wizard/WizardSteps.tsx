@@ -883,9 +883,25 @@ export function StepGalleryUpload({
           const picked = Array.from(e.target.files || []);
           if (kind === "cover" && picked[0]) setImage(picked[0]);
           if (kind === "gallery") setGallery([...gallery, ...picked]);
+          e.target.value = "";
         }} />
       </label>
-      {kind === "cover" && image && <p className="text-xs text-[var(--color-primary-700)] mt-3 font-medium">{image.name}</p>}
+      {kind === "cover" && image && (
+        <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[var(--color-primary-200)] text-xs text-[var(--color-primary-800)] font-medium">
+          <span className="truncate max-w-[200px]">{image.name}</span>
+          <span className={image.size > 5 * 1024 * 1024 ? "text-red-600 font-semibold" : "text-slate-500"}>
+            ({(image.size / (1024 * 1024)).toFixed(1)} MB{image.size > 5 * 1024 * 1024 ? " — too large, max 5 MB" : ""})
+          </span>
+          <button
+            type="button"
+            onClick={() => setImage(null)}
+            aria-label="Remove selected cover image"
+            className="ml-1 w-5 h-5 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center text-xs leading-none"
+          >
+            ×
+          </button>
+        </div>
+      )}
       {kind === "gallery" && files.length > 0 && (
         <p className="text-xs text-[var(--color-primary-700)] mt-3">{files.length} new file(s) selected</p>
       )}
@@ -894,23 +910,37 @@ export function StepGalleryUpload({
 
   return (
     <div className="space-y-6">
-      <DropZone kind="cover" label="Cover Image" hint="Drag & drop or browse — hero image for listings" files={image ? [image] : []} />
-      <DropZone kind="gallery" label="Gallery Images" hint="Multiple images — drag & drop or browse" multiple files={gallery} />
+      <DropZone kind="cover" label="Cover Image" hint="Drag & drop or browse — hero image for listings (max 5 MB)" files={image ? [image] : []} />
+      <DropZone kind="gallery" label="Gallery Images" hint="Multiple images — drag & drop or browse (max 5 MB each)" multiple files={gallery} />
 
       {(gallery.length > 0 || existingGallery.length > 0) && (
         <div className="grid grid-cols-3 md:grid-cols-5 gap-3">
           {existingGallery.map(img => (
             <div key={`ex-${img.id}`} className="relative group rounded-xl overflow-hidden border border-[var(--color-gray-200)] aspect-square">
               <img src={img.url} alt="" className="w-full h-full object-cover" />
-              <button type="button" onClick={() => onRemoveExisting(img.id)} className="absolute top-1 right-1 bg-red-500 text-white text-xs w-6 h-6 rounded-full opacity-0 group-hover:opacity-100 transition flex items-center justify-center">×</button>
+              <button type="button" onClick={() => onRemoveExisting(img.id)} aria-label="Remove uploaded image" className="absolute top-1.5 right-1.5 bg-red-500 hover:bg-red-600 text-white text-xs w-6 h-6 rounded-full shadow flex items-center justify-center">×</button>
             </div>
           ))}
-          {gallery.map((f, i) => (
-            <div key={`new-${i}`} className="relative rounded-xl overflow-hidden border border-[var(--color-primary-200)] aspect-square bg-[var(--color-primary-50)] flex flex-col items-center justify-center p-2">
-              <ImageIcon className="w-6 h-6 text-[var(--color-primary-400)]" />
-              <p className="text-[10px] text-center truncate w-full mt-1 text-[var(--color-primary-800)]">{f.name}</p>
-            </div>
-          ))}
+          {gallery.map((f, i) => {
+            const tooLarge = f.size > 5 * 1024 * 1024;
+            return (
+              <div key={`new-${i}-${f.name}`} className={`relative rounded-xl overflow-hidden border aspect-square flex flex-col items-center justify-center p-2 ${tooLarge ? "border-red-400 bg-red-50" : "border-[var(--color-primary-200)] bg-[var(--color-primary-50)]"}`}>
+                <button
+                  type="button"
+                  onClick={() => setGallery(gallery.filter((_, idx) => idx !== i))}
+                  aria-label={`Remove ${f.name}`}
+                  className="absolute top-1.5 right-1.5 bg-red-500 hover:bg-red-600 text-white text-xs w-6 h-6 rounded-full shadow flex items-center justify-center"
+                >
+                  ×
+                </button>
+                <ImageIcon className={`w-6 h-6 ${tooLarge ? "text-red-500" : "text-[var(--color-primary-400)]"}`} />
+                <p className={`text-[10px] text-center truncate w-full mt-1 ${tooLarge ? "text-red-700 font-semibold" : "text-[var(--color-primary-800)]"}`}>{f.name}</p>
+                <p className={`text-[9px] mt-0.5 ${tooLarge ? "text-red-600 font-semibold" : "text-slate-500"}`}>
+                  {(f.size / (1024 * 1024)).toFixed(1)} MB{tooLarge ? " (Max 5 MB)" : ""}
+                </p>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

@@ -348,10 +348,18 @@ export default function TourPackageForm({ initialData }: { initialData?: any }) 
                                 </h2>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
-                                        <label className="text-sm font-medium text-slate-900">Cover Image</label>
+                                        <label className="text-sm font-medium text-slate-900">Cover Image (max 5 MB)</label>
                                         <div className="border border-dashed border-gray-300 rounded-xl p-6 flex flex-col items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
                                             <ImageIcon className="w-10 h-10 text-gray-400 mb-4" />
-                                            <input type="file" accept="image/*" onChange={(e) => setImage(e.target.files?.[0] || null)} className="block w-full text-sm text-slate-900 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#0B3D91]/10 file:text-[#0B3D91] hover:file:bg-[#0B3D91]/20 cursor-pointer" />
+                                            <input type="file" accept="image/*" onChange={(e) => { setImage(e.target.files?.[0] || null); e.target.value = ""; }} className="block w-full text-sm text-slate-900 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#0B3D91]/10 file:text-[#0B3D91] hover:file:bg-[#0B3D91]/20 cursor-pointer" />
+                                            {image && (
+                                                <div className="mt-3 flex items-center justify-between gap-2 w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs">
+                                                    <span className="truncate text-slate-800 font-medium">
+                                                        {image.name} ({(image.size / (1024 * 1024)).toFixed(1)} MB{image.size > 5 * 1024 * 1024 ? " — Max 5 MB" : ""})
+                                                    </span>
+                                                    <button type="button" onClick={() => setImage(null)} aria-label="Remove selected cover image" className="text-red-500 hover:text-red-700 font-bold px-1">×</button>
+                                                </div>
+                                            )}
                                             {initialData?.thumbnail && !image && (
                                                 <div className="mt-4 w-full h-24 rounded overflow-hidden">
                                                     <img src={initialData.thumbnail} className="w-full h-full object-cover" alt="Cover" />
@@ -360,18 +368,29 @@ export default function TourPackageForm({ initialData }: { initialData?: any }) 
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <label className="text-sm font-medium text-slate-900">Gallery (Multiple)</label>
+                                        <label className="text-sm font-medium text-slate-900">Gallery (Multiple, max 5 MB each)</label>
                                         <div className="border border-dashed border-gray-300 rounded-xl p-6 flex flex-col items-center justify-center bg-gray-50 hover:bg-gray-100 transition-colors">
                                             <ImageIcon className="w-10 h-10 text-gray-400 mb-4" />
-                                            <input type="file" multiple accept="image/*" onChange={(e) => setGallery(Array.from(e.target.files || []))} className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#0B3D91]/10 file:text-[#0B3D91] hover:file:bg-[#0B3D91]/20 cursor-pointer" />
+                                            <input type="file" multiple accept="image/*" onChange={(e) => { const picked = Array.from(e.target.files || []); if (picked.length) setGallery(prev => [...prev, ...picked]); e.target.value = ""; }} className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#0B3D91]/10 file:text-[#0B3D91] hover:file:bg-[#0B3D91]/20 cursor-pointer" />
+
+                                            {gallery.length > 0 && (
+                                                <div className="mt-3 space-y-1.5 w-full">
+                                                    {gallery.map((f, idx) => (
+                                                        <div key={`${f.name}-${idx}`} className={`flex items-center justify-between gap-2 px-2.5 py-1 rounded border text-xs ${f.size > 5 * 1024 * 1024 ? "bg-red-50 border-red-300 text-red-700" : "bg-white border-slate-200 text-slate-700"}`}>
+                                                            <span className="truncate">{f.name} ({(f.size / (1024 * 1024)).toFixed(1)} MB)</span>
+                                                            <button type="button" onClick={() => setGallery(prev => prev.filter((_, i) => i !== idx))} aria-label={`Remove ${f.name}`} className="text-red-500 hover:text-red-700 font-bold px-1">×</button>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
 
                                             {existingGallery.length > 0 && (
                                                 <div className="mt-4 grid grid-cols-3 gap-2 w-full">
                                                     {existingGallery.map(img => (
                                                         <div key={img.id} className="relative group rounded overflow-hidden h-16">
                                                             <img src={img.url} className="w-full h-full object-cover" alt="Gallery" />
-                                                            <button type="button" onClick={() => handleGalleryRemove(img.id)} className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                                                                <X className="w-5 h-5 text-red-500" />
+                                                            <button type="button" onClick={() => handleGalleryRemove(img.id)} aria-label="Remove uploaded image" className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center shadow">
+                                                                <X className="w-3.5 h-3.5" />
                                                             </button>
                                                         </div>
                                                     ))}
