@@ -292,7 +292,7 @@ class PublicController extends Controller
                 'category_slug' => $pkg->category ? $pkg->category->slug : 'general',
                 'destination' => $pkg->region ? $pkg->region->name : 'Doha',
                 'destination_slug' => $pkg->region ? $pkg->region->slug : 'doha',
-                'thumbnail' => $pkg->thumbnail ?? $this->getUnsplashImage($pkg->name),
+                'thumbnail' => $pkg->thumbnail ?? ($pkg->gallery[0]['url'] ?? $this->getUnsplashImage($pkg->name)),
             ];
         });
 
@@ -423,7 +423,7 @@ class PublicController extends Controller
             'map_lat' => $pkg->map_lat,
             'map_lng' => $pkg->map_lng,
             'map_route' => $pkg->map_route ?? [],
-            'thumbnail' => $pkg->thumbnail ?? $this->getUnsplashImage($pkg->name),
+            'thumbnail' => $pkg->thumbnail ?? ($pkg->gallery[0]['url'] ?? $this->getUnsplashImage($pkg->name)),
             'gallery' => $galleryImages,
             'itinerary' => $itinerary,
             'seo_title' => $pkg->seo_title ?? '',
@@ -450,7 +450,7 @@ class PublicController extends Controller
                     'price' => (string) $r->price,
                     'duration' => (int) $r->duration,
                     'duration_type' => $r->duration_type ?? 'days',
-                    'thumbnail' => $r->thumbnail ?? $this->getUnsplashImage($r->name),
+                    'thumbnail' => $r->thumbnail ?? ($r->gallery[0]['url'] ?? $this->getUnsplashImage($r->name)),
                     'category' => $r->category ? $r->category->name : 'General',
                 ];
             });

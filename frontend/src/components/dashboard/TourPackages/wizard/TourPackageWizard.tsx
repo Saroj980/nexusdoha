@@ -168,14 +168,11 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
   const uploadMedia = async (id: number) => {
     if (!image && gallery.length === 0) return;
     const fd = new FormData();
+    fd.append("_method", "PUT");
     if (image) fd.append("image", image);
     gallery.forEach(f => fd.append("gallery[]", f));
-    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/admin/tour-packages/${id}`, {
+    await apiFetch(`/admin/tour-packages/${id}`, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
-        "X-HTTP-Method-Override": "PUT",
-      },
       body: fd,
     });
     setImage(null);

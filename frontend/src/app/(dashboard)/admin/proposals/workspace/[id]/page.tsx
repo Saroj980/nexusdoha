@@ -220,13 +220,10 @@ export default function CustomizeBookingWorkspace() {
                 // Upload image if selected
                 if (imageFile) {
                     const imgForm = new FormData();
+                    imgForm.append("_method", "PUT");
                     imgForm.append("image", imageFile);
-                    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/admin/tour-packages/${pkgId}`, {
+                    await apiFetch(`/admin/tour-packages/${pkgId}`, {
                         method: "POST",
-                        headers: {
-                            "Authorization": `Bearer ${localStorage.getItem("token") || ""}`,
-                            "X-HTTP-Method-Override": "PUT" // Laravel method spoofing for files
-                        },
                         body: imgForm
                     });
                 }
@@ -234,15 +231,12 @@ export default function CustomizeBookingWorkspace() {
                 // Upload gallery images
                 if (galleryFiles.length > 0) {
                     const galForm = new FormData();
+                    galForm.append("_method", "PUT");
                     galleryFiles.forEach(file => {
                         galForm.append("gallery[]", file);
                     });
-                    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/v1/admin/tour-packages/${pkgId}`, {
+                    await apiFetch(`/admin/tour-packages/${pkgId}`, {
                         method: "POST",
-                        headers: {
-                            "Authorization": `Bearer ${localStorage.getItem("token") || ""}`,
-                            "X-HTTP-Method-Override": "PUT"
-                        },
                         body: galForm
                     });
                 }
