@@ -27,7 +27,7 @@ export function Navbar({ setSidebarOpen }: { setSidebarOpen: (val: boolean) => v
     const paths = pathname.split('/').filter(Boolean);
 
     return (
-        <header className="admin-navbar sticky top-0 z-10 flex h-16 shrink-0 items-center gap-x-4 px-4 sm:gap-x-6 sm:px-6 lg:px-8">
+        <header className="admin-navbar sticky top-0 z-30 flex h-16 shrink-0 items-center gap-x-4 px-4 sm:gap-x-6 sm:px-6 lg:px-8">
             <button
                 type="button"
                 className="admin-icon-btn lg:hidden -m-1"
@@ -90,7 +90,7 @@ export function Navbar({ setSidebarOpen }: { setSidebarOpen: (val: boolean) => v
                         </button>
 
                         {notificationsOpen && (
-                            <div className="absolute right-0 z-20 mt-2.5 w-80 origin-top-right rounded-xl bg-white py-2 shadow-lg ring-1 ring-[var(--color-gray-300)]">
+                            <div className="absolute right-0 z-40 mt-2.5 w-80 origin-top-right rounded-xl bg-white py-2 shadow-lg ring-1 ring-[var(--color-gray-300)]">
                                 <div className="px-4 py-2.5 text-sm border-b border-[var(--color-gray-200)] bg-[var(--color-primary-50)] flex items-center justify-between">
                                     <h3 className="font-semibold text-[var(--color-primary-800)]">Quick Shortcuts</h3>
                                     <span className="text-[11px] font-medium text-[var(--color-primary-600)]">Live</span>
@@ -146,7 +146,7 @@ export function Navbar({ setSidebarOpen }: { setSidebarOpen: (val: boolean) => v
                         </button>
 
                         {profileOpen && (
-                            <div className="absolute right-0 z-20 mt-2.5 w-48 origin-top-right rounded-xl bg-white py-1 shadow-lg ring-1 ring-[var(--color-gray-300)]">
+                            <div className="absolute right-0 z-40 mt-2.5 w-48 origin-top-right rounded-xl bg-white py-1 shadow-lg ring-1 ring-[var(--color-gray-300)]">
                                 <button
                                     onClick={() => {
                                         setProfileOpen(false);

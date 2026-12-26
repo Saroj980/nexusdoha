@@ -26,12 +26,14 @@ export default function TourPackageCard({ pkg, onToggleStatus, onDelete }: Props
 
   return (
     <div
-      className="admin-section overflow-hidden group transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
+      className={`admin-section relative group transition-all duration-300 hover:shadow-lg ${
+        menuOpen ? 'z-30' : 'hover:-translate-y-0.5'
+      }`}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => { setHover(false); setMenuOpen(false); }}
     >
       {/* Cover */}
-      <div className="relative h-40 bg-[var(--color-primary-50)] overflow-hidden">
+      <div className="relative h-40 bg-[var(--color-primary-50)] overflow-hidden rounded-t-[inherit]">
         {pkg.thumbnail ? (
           <img src={pkg.thumbnail} alt={pkg.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         ) : (
@@ -75,18 +77,35 @@ export default function TourPackageCard({ pkg, onToggleStatus, onDelete }: Props
             </p>
           </div>
           <div className="relative">
-            <button onClick={() => setMenuOpen(!menuOpen)} className="admin-icon-btn p-1">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Package actions"
+              className="admin-icon-btn p-1 cursor-pointer"
+            >
               <MoreVertical className="w-4 h-4" />
             </button>
             {menuOpen && (
-              <div className="absolute right-0 top-8 z-10 w-40 bg-white rounded-xl shadow-lg border border-[var(--color-gray-200)] py-1 text-sm">
-                <Link href={`/admin/tour-packages/edit/${pkg.id}`} className="flex items-center gap-2 px-3 py-2 hover:bg-[var(--color-primary-50)]">
+              <div className="absolute right-0 top-8 z-40 w-44 bg-white rounded-xl shadow-xl border border-[var(--color-gray-200)] py-1.5 text-sm">
+                <Link
+                  href={`/admin/tour-packages/edit/${pkg.id}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-2 px-3.5 py-2 hover:bg-[var(--color-primary-50)] text-[var(--color-gray-800)]"
+                >
                   <Edit className="w-3.5 h-3.5" /> Edit
                 </Link>
-                <button onClick={() => onToggleStatus(pkg.id)} className="flex items-center gap-2 px-3 py-2 w-full hover:bg-[var(--color-primary-50)]">
+                <button
+                  type="button"
+                  onClick={() => { setMenuOpen(false); onToggleStatus(pkg.id); }}
+                  className="flex items-center gap-2 px-3.5 py-2 w-full text-left hover:bg-[var(--color-primary-50)] text-[var(--color-gray-800)] cursor-pointer"
+                >
                   <ToggleLeft className="w-3.5 h-3.5" /> Toggle Status
                 </button>
-                <button onClick={() => onDelete(pkg.id)} className="flex items-center gap-2 px-3 py-2 w-full text-[var(--color-error)] hover:bg-red-50">
+                <button
+                  type="button"
+                  onClick={() => { setMenuOpen(false); onDelete(pkg.id); }}
+                  className="flex items-center gap-2 px-3.5 py-2 w-full text-left text-[var(--color-error)] hover:bg-red-50 cursor-pointer"
+                >
                   <Trash2 className="w-3.5 h-3.5" /> Delete
                 </button>
               </div>
