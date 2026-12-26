@@ -168,27 +168,79 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
     }
   };
 
+  const compressImageIfNeeded = async (file: File): Promise<File> => {
+    // cPanel PHP default upload_max_filesize is often 2 MB; keep each upload safely under 1.8 MB.
+    if (file.size <= 1.8 * 1024 * 1024 || !file.type.startsWith("image/")) return file;
+    return new Promise((resolve) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxDim = 1920;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          const ratio = Math.min(maxDim / width, maxDim / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return resolve(file);
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob || blob.size >= file.size) return resolve(file);
+            const name = file.name.replace(/\.[^.]+$/, "") + ".jpg";
+            resolve(new File([blob], name, { type: "image/jpeg" }));
+          },
+          "image/jpeg",
+          0.85
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve(file);
+      };
+      img.src = url;
+    });
+  };
+
   const uploadMedia = async (id: number, payload: Record<string, any>) => {
     if (!image && gallery.length === 0) return;
-    const fd = new FormData();
-    fd.append("_method", "PUT");
-    fd.append("name", String(payload.name ?? ""));
-    fd.append("country_id", String(payload.country_id ?? ""));
-    fd.append("region_id", String(payload.region_id ?? ""));
-    fd.append("category_id", String(payload.category_id ?? ""));
-    fd.append("duration", String(payload.duration ?? 1));
-    fd.append("price", String(payload.price ?? 0));
-    if (image) fd.append("image", image);
-    gallery.forEach(f => fd.append("gallery[]", f));
-    const res = await apiFetch<any>(`/admin/tour-packages/${id}`, {
-      method: "POST",
-      body: fd,
-    });
-    if (typeof res?.data?.thumbnail === "string") {
-      setExistingThumbnail(res.data.thumbnail);
+
+    const appendRequiredFields = (fd: FormData) => {
+      fd.append("_method", "PUT");
+      fd.append("name", String(payload.name ?? ""));
+      fd.append("country_id", String(payload.country_id ?? ""));
+      fd.append("region_id", String(payload.region_id ?? ""));
+      fd.append("category_id", String(payload.category_id ?? ""));
+      fd.append("duration", String(payload.duration ?? 1));
+      fd.append("price", String(payload.price ?? 0));
+    };
+
+    let lastRes: any = null;
+
+    if (image) {
+      const fd = new FormData();
+      appendRequiredFields(fd);
+      fd.append("image", await compressImageIfNeeded(image));
+      lastRes = await apiFetch<any>(`/admin/tour-packages/${id}`, { method: "POST", body: fd });
     }
-    if (Array.isArray(res?.data?.gallery)) {
-      setExistingGallery(res.data.gallery);
+
+    for (const file of gallery) {
+      const fd = new FormData();
+      appendRequiredFields(fd);
+      fd.append("gallery[]", await compressImageIfNeeded(file));
+      lastRes = await apiFetch<any>(`/admin/tour-packages/${id}`, { method: "POST", body: fd });
+    }
+
+    if (typeof lastRes?.data?.thumbnail === "string") {
+      setExistingThumbnail(lastRes.data.thumbnail);
+    }
+    if (Array.isArray(lastRes?.data?.gallery)) {
+      setExistingGallery(lastRes.data.gallery);
     }
     setImage(null);
     setGallery([]);
