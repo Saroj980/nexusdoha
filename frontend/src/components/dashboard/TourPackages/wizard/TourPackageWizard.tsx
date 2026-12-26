@@ -45,6 +45,9 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
   const [categories, setCategories] = useState<any[]>([]);
   const [image, setImage] = useState<File | null>(null);
   const [gallery, setGallery] = useState<File[]>([]);
+  const [existingThumbnail, setExistingThumbnail] = useState<string | null>(
+    (initialData?.thumbnail as string) || null
+  );
   const [existingGallery, setExistingGallery] = useState<Array<{ id: number; url: string }>>(
     (initialData?.gallery as Array<{ id: number; url: string }>) || []
   );
@@ -181,6 +184,9 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
       method: "POST",
       body: fd,
     });
+    if (typeof res?.data?.thumbnail === "string") {
+      setExistingThumbnail(res.data.thumbnail);
+    }
     if (Array.isArray(res?.data?.gallery)) {
       setExistingGallery(res.data.gallery);
     }
@@ -302,7 +308,7 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
               <button
                 key={s.id}
                 type="button"
-                onClick={() => s.id <= step && setStep(s.id)}
+                onClick={() => (s.id <= step || Boolean(packageId)) && setStep(s.id)}
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition whitespace-nowrap ${
                   active ? 'bg-[var(--color-primary-600)] text-white shadow-sm'
                     : done ? 'bg-[var(--color-primary-50)] text-[var(--color-primary-800)]'
@@ -357,6 +363,7 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
             <StepGalleryUpload
               image={image} setImage={setImage}
               gallery={gallery} setGallery={setGallery}
+              existingThumbnail={existingThumbnail}
               existingGallery={existingGallery}
               onRemoveExisting={removeGalleryImage}
             />
@@ -364,7 +371,19 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
           {step === 6 && <StepInclusionsExclusions form={form} setForm={setForm} />}
           {step === 7 && <StepFaqs form={form} setForm={setForm} />}
           {step === 8 && <StepSeo form={form} onChange={handleChange} />}
-          {step === 9 && <StepPreview form={form} countries={countries} regions={regions} categories={categories} />}
+          {step === 9 && (
+            <StepPreview
+              form={form}
+              countries={countries}
+              regions={regions}
+              categories={categories}
+              thumbnailUrl={image ? URL.createObjectURL(image) : existingThumbnail}
+              galleryUrls={[
+                ...existingGallery.map(g => g.url),
+                ...gallery.map(f => URL.createObjectURL(f)),
+              ]}
+            />
+          )}
         </div>
       </div>
 

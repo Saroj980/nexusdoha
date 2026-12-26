@@ -844,12 +844,13 @@ export function StepSeo({ form, onChange }: Pick<StepProps, 'form' | 'onChange'>
 }
 
 export function StepGalleryUpload({
-  image, setImage, gallery, setGallery, existingGallery, onRemoveExisting,
+  image, setImage, gallery, setGallery, existingThumbnail, existingGallery, onRemoveExisting,
 }: {
   image: File | null;
   setImage: (f: File | null) => void;
   gallery: File[];
   setGallery: (f: File[]) => void;
+  existingThumbnail?: string | null;
   existingGallery: Array<{ id: number; url: string }>;
   onRemoveExisting: (id: number) => void;
 }) {
@@ -887,19 +888,35 @@ export function StepGalleryUpload({
         }} />
       </label>
       {kind === "cover" && image && (
-        <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-[var(--color-primary-200)] text-xs text-[var(--color-primary-800)] font-medium">
-          <span className="truncate max-w-[200px]">{image.name}</span>
-          <span className={image.size > 5 * 1024 * 1024 ? "text-red-600 font-semibold" : "text-slate-500"}>
-            ({(image.size / (1024 * 1024)).toFixed(1)} MB{image.size > 5 * 1024 * 1024 ? " — too large, max 5 MB" : ""})
-          </span>
-          <button
-            type="button"
-            onClick={() => setImage(null)}
-            aria-label="Remove selected cover image"
-            className="ml-1 w-5 h-5 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center text-xs leading-none"
-          >
-            ×
-          </button>
+        <div className="mt-4 flex flex-col items-center gap-2">
+          <div className="relative w-32 h-24 rounded-xl overflow-hidden border border-[var(--color-primary-200)] bg-white shadow-sm">
+            <img src={URL.createObjectURL(image)} alt={image.name} className="w-full h-full object-cover" />
+            <button
+              type="button"
+              onClick={() => setImage(null)}
+              aria-label="Remove selected cover image"
+              className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-500 hover:bg-red-600 text-white flex items-center justify-center text-xs shadow"
+            >
+              ×
+            </button>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-[var(--color-primary-200)] text-xs text-[var(--color-primary-800)] font-medium">
+            <span className="truncate max-w-[200px]">{image.name}</span>
+            <span className={image.size > 5 * 1024 * 1024 ? "text-red-600 font-semibold" : "text-slate-500"}>
+              ({(image.size / (1024 * 1024)).toFixed(1)} MB{image.size > 5 * 1024 * 1024 ? " — too large, max 5 MB" : ""})
+            </span>
+          </div>
+        </div>
+      )}
+      {kind === "cover" && !image && existingThumbnail && (
+        <div className="mt-4 flex flex-col items-center gap-1.5">
+          <div className="relative w-36 h-24 rounded-xl overflow-hidden border border-[var(--color-gray-200)] bg-white shadow-sm">
+            <img src={existingThumbnail} alt="Current cover" className="w-full h-full object-cover" />
+            <span className="absolute bottom-1 left-1 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-medium">
+              Current Cover
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-500">Upload a new file above to replace this cover image</p>
         </div>
       )}
       {kind === "gallery" && files.length > 0 && (
@@ -924,20 +941,22 @@ export function StepGalleryUpload({
           {gallery.map((f, i) => {
             const tooLarge = f.size > 5 * 1024 * 1024;
             return (
-              <div key={`new-${i}-${f.name}`} className={`relative rounded-xl overflow-hidden border aspect-square flex flex-col items-center justify-center p-2 ${tooLarge ? "border-red-400 bg-red-50" : "border-[var(--color-primary-200)] bg-[var(--color-primary-50)]"}`}>
+              <div key={`new-${i}-${f.name}`} className={`relative rounded-xl overflow-hidden border aspect-square flex flex-col justify-end ${tooLarge ? "border-red-400 bg-red-50" : "border-[var(--color-primary-200)] bg-[var(--color-primary-50)]"}`}>
+                <img src={URL.createObjectURL(f)} alt={f.name} className="absolute inset-0 w-full h-full object-cover" />
                 <button
                   type="button"
                   onClick={() => setGallery(gallery.filter((_, idx) => idx !== i))}
                   aria-label={`Remove ${f.name}`}
-                  className="absolute top-1.5 right-1.5 bg-red-500 hover:bg-red-600 text-white text-xs w-6 h-6 rounded-full shadow flex items-center justify-center"
+                  className="absolute top-1.5 right-1.5 z-10 bg-red-500 hover:bg-red-600 text-white text-xs w-6 h-6 rounded-full shadow flex items-center justify-center"
                 >
                   ×
                 </button>
-                <ImageIcon className={`w-6 h-6 ${tooLarge ? "text-red-500" : "text-[var(--color-primary-400)]"}`} />
-                <p className={`text-[10px] text-center truncate w-full mt-1 ${tooLarge ? "text-red-700 font-semibold" : "text-[var(--color-primary-800)]"}`}>{f.name}</p>
-                <p className={`text-[9px] mt-0.5 ${tooLarge ? "text-red-600 font-semibold" : "text-slate-500"}`}>
-                  {(f.size / (1024 * 1024)).toFixed(1)} MB{tooLarge ? " (Max 5 MB)" : ""}
-                </p>
+                <div className={`relative z-10 px-2 py-1 backdrop-blur-sm ${tooLarge ? "bg-red-900/85 text-white" : "bg-black/65 text-white"}`}>
+                  <p className="text-[10px] truncate w-full font-medium">{f.name}</p>
+                  <p className="text-[9px] opacity-90">
+                    {(f.size / (1024 * 1024)).toFixed(1)} MB{tooLarge ? " (Max 5 MB)" : ""}
+                  </p>
+                </div>
               </div>
             );
           })}
@@ -947,11 +966,13 @@ export function StepGalleryUpload({
   );
 }
 
-export function StepPreview({ form, countries, regions, categories }: {
+export function StepPreview({ form, countries, regions, categories, thumbnailUrl, galleryUrls = [] }: {
   form: TourPackageFormData;
   countries?: EntityOption[];
   regions?: EntityOption[];
   categories?: EntityOption[];
+  thumbnailUrl?: string | null;
+  galleryUrls?: string[];
 }) {
   const country = countries?.find(c => String(c.id) === form.country_id)?.name;
   const region = regions?.find(r => String(r.id) === form.region_id)?.name;
@@ -1010,7 +1031,7 @@ export function StepPreview({ form, countries, regions, categories }: {
 
         {/* Highlights Section */}
         {highlights.length > 0 && (
-          <div className="px-8 pb-8 bg-white border-t border-slate-100/60 pt-6">
+          <div className="px-8 pb-6 bg-white border-t border-slate-100/60 pt-6">
             <p className="text-[var(--color-accent-800)] text-xs font-bold uppercase tracking-wider mb-3.5 flex items-center gap-1.5">
               <Star size={12} className="text-[var(--color-accent-500)]" /> Key Tour Highlights
             </p>
@@ -1022,6 +1043,26 @@ export function StepPreview({ form, countries, regions, categories }: {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {/* Uploaded Media Preview */}
+        {(thumbnailUrl || galleryUrls.length > 0) && (
+          <div className="px-8 pb-8 bg-white border-t border-slate-100/60 pt-6 space-y-3">
+            <p className="text-slate-500 text-xs font-bold uppercase tracking-wider">Uploaded Media</p>
+            <div className="flex flex-wrap gap-3">
+              {thumbnailUrl && (
+                <div className="relative w-28 h-20 rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                  <img src={thumbnailUrl} alt="Cover" className="w-full h-full object-cover" />
+                  <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/65 text-white text-[9px] font-semibold">Cover</span>
+                </div>
+              )}
+              {galleryUrls.map((url, idx) => (
+                <div key={idx} className="w-20 h-20 rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+                  <img src={url} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>
