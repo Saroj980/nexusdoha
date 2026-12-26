@@ -217,27 +217,25 @@ export default function CustomizeBookingWorkspace() {
             });
 
             if (res.data) {
-                // Upload image if selected
-                if (imageFile) {
-                    const imgForm = new FormData();
-                    imgForm.append("_method", "PUT");
-                    imgForm.append("image", imageFile);
-                    await apiFetch(`/admin/tour-packages/${pkgId}`, {
-                        method: "POST",
-                        body: imgForm
-                    });
-                }
-
-                // Upload gallery images
-                if (galleryFiles.length > 0) {
-                    const galForm = new FormData();
-                    galForm.append("_method", "PUT");
+                if (imageFile || galleryFiles.length > 0) {
+                    const mediaForm = new FormData();
+                    mediaForm.append("_method", "PUT");
+                    mediaForm.append("name", String(payload.name ?? ""));
+                    mediaForm.append("country_id", String(payload.country_id ?? ""));
+                    mediaForm.append("region_id", String(payload.region_id ?? ""));
+                    mediaForm.append("category_id", String(payload.category_id ?? ""));
+                    mediaForm.append("duration", String(payload.duration ?? 1));
+                    mediaForm.append("price", String(payload.price ?? 0));
+                    mediaForm.append("visibility", "private");
+                    mediaForm.append("customer_name", String(payload.customer_name ?? ""));
+                    mediaForm.append("customer_email", String(payload.customer_email ?? ""));
+                    if (imageFile) mediaForm.append("image", imageFile);
                     galleryFiles.forEach(file => {
-                        galForm.append("gallery[]", file);
+                        mediaForm.append("gallery[]", file);
                     });
                     await apiFetch(`/admin/tour-packages/${pkgId}`, {
                         method: "POST",
-                        body: galForm
+                        body: mediaForm
                     });
                 }
 

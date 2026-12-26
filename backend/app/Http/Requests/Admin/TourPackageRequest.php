@@ -14,14 +14,15 @@ class TourPackageRequest extends FormRequest
     public function rules()
     {
         $id = $this->route('tour_package');
+        $reqRule = $id ? 'sometimes|required' : 'required';
 
         return [
-            'name' => 'required|string|max:255',
+            'name' => $reqRule . '|string|max:255',
             'slug' => 'nullable|string|max:255|unique:tour_packages,slug,' . $id,
-            'country_id' => 'required|exists:countries,id',
-            'region_id' => 'required|exists:regions,id',
-            'category_id' => 'required|exists:categories,id',
-            'duration' => 'required|integer|min:1',
+            'country_id' => $reqRule . '|exists:countries,id',
+            'region_id' => $reqRule . '|exists:regions,id',
+            'category_id' => $reqRule . '|exists:categories,id',
+            'duration' => $reqRule . '|integer|min:1',
             'duration_type' => 'nullable|string|in:days,hours',
             'tour_type' => 'nullable|string|in:group,private,semi_private,self_guided',
             'best_time' => 'nullable|string|max:255',
@@ -31,7 +32,7 @@ class TourPackageRequest extends FormRequest
             'short_description' => 'nullable|string',
             'long_description' => 'nullable|string',
             'highlights' => 'nullable|array',
-            'price' => 'required|numeric|min:0',
+            'price' => $reqRule . '|numeric|min:0',
             'child_price' => 'nullable|numeric|min:0',
             'private_tour_price' => 'nullable|numeric|min:0',
             'discount_type' => 'nullable|string|in:percent,fixed',

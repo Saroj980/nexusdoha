@@ -143,7 +143,7 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
         });
         const id = res.data?.id;
         setPackageId(id);
-        await uploadMedia(id);
+        await uploadMedia(id, payload);
         return id;
       }
 
@@ -151,7 +151,7 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
         method: "PUT",
         body: JSON.stringify(payload),
       });
-      await uploadMedia(packageId);
+      await uploadMedia(packageId, payload);
       return packageId;
     } catch (e) {
       console.error(e);
@@ -165,16 +165,25 @@ export default function TourPackageWizard({ packageId: initialId, initialData }:
     }
   };
 
-  const uploadMedia = async (id: number) => {
+  const uploadMedia = async (id: number, payload: Record<string, any>) => {
     if (!image && gallery.length === 0) return;
     const fd = new FormData();
     fd.append("_method", "PUT");
+    fd.append("name", String(payload.name ?? ""));
+    fd.append("country_id", String(payload.country_id ?? ""));
+    fd.append("region_id", String(payload.region_id ?? ""));
+    fd.append("category_id", String(payload.category_id ?? ""));
+    fd.append("duration", String(payload.duration ?? 1));
+    fd.append("price", String(payload.price ?? 0));
     if (image) fd.append("image", image);
     gallery.forEach(f => fd.append("gallery[]", f));
-    await apiFetch(`/admin/tour-packages/${id}`, {
+    const res = await apiFetch<any>(`/admin/tour-packages/${id}`, {
       method: "POST",
       body: fd,
     });
+    if (Array.isArray(res?.data?.gallery)) {
+      setExistingGallery(res.data.gallery);
+    }
     setImage(null);
     setGallery([]);
   };
