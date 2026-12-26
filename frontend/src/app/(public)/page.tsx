@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { apiFetch } from '@/lib/api';
 import HeroSlider, { Slide } from '@/components/ui/HeroSlider';
+import TourSearchBar from '@/components/home/TourSearchBar';
 import FeaturedCards from '@/components/home/FeaturedCards';
 import DestinationExplorer from '@/components/home/DestinationExplorer';
 import PackageCarousel from '@/components/home/PackageCarousel';
@@ -69,6 +70,9 @@ export default async function HomePage() {
     <>
       {/* ── Hero Slider ── */}
       <HeroSlider slides={defaultSlides} autoPlayInterval={6000} />
+
+      {/* ── Permanent Tour Search Bar ── */}
+      <TourSearchBar />
 
       {/* ── Featured Cards (FeedForge Layout) ── */}
       <FeaturedCards slides={defaultSlides} />

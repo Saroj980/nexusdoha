@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, ChevronLeft, ChevronRight, Search, Compass, Plane, Calendar } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import SafeImage from './SafeImage';
 import { getImageUrl } from '@/lib/image';
 import gsap from 'gsap';
@@ -24,10 +23,7 @@ interface HeroSliderProps {
 }
 
 export default function HeroSlider({ slides, autoPlayInterval = 6000 }: HeroSliderProps) {
-  const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [searchType, setSearchType] = useState('all');
-  const [searchText, setSearchText] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const mediaRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -379,64 +375,6 @@ export default function HeroSlider({ slides, autoPlayInterval = 6000 }: HeroSlid
               Speak to a Specialist
             </Link>
           </div>
-
-          {/* DreamsTour-Inspired Glassmorphic Quick Tour Finder */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              const params = new URLSearchParams();
-              if (searchType !== 'all') params.set('type', searchType);
-              if (searchText.trim()) params.set('search', searchText.trim());
-              const qs = params.toString();
-              router.push(qs ? `/packages?${qs}` : '/packages');
-            }}
-            className="mt-7 max-w-2xl rounded-2xl border border-white/20 bg-[#030f24]/65 backdrop-blur-md p-2.5 shadow-2xl"
-          >
-            <div className="flex flex-wrap items-center gap-1.5 mb-2 px-1">
-              {[
-                { id: 'all', label: 'All Tours', icon: Compass },
-                { id: 'transit-8', label: '8+ Hrs Transit', icon: Plane },
-                { id: 'transit-12', label: '12+ Hrs Transit', icon: Plane },
-                { id: 'stopover', label: 'Stopover', icon: Calendar },
-              ].map((tab) => {
-                const TabIcon = tab.icon;
-                const active = searchType === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setSearchType(tab.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[var(--color-accent-500)] text-[#030f24]'
-                        : 'text-white/80 hover:bg-white/10 hover:text-white'
-                    }`}
-                  >
-                    <TabIcon size={12} />
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-xl bg-white p-1.5">
-              <div className="flex flex-1 items-center gap-2.5 px-3 py-1.5">
-                <Search size={16} className="text-[var(--color-primary-600)] shrink-0" />
-                <input
-                  type="text"
-                  value={searchText}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  placeholder="Search Doha city tour, desert safari, Souq Waqif..."
-                  className="w-full bg-transparent text-xs sm:text-sm font-medium text-[var(--color-gray-900)] placeholder:text-[var(--color-gray-400)] outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="rounded-lg bg-[var(--color-primary-600)] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[var(--color-primary-700)] transition-colors cursor-pointer shrink-0"
-              >
-                Search Tours
-              </button>
-            </div>
-          </form>
         </div>
       </div>
 
