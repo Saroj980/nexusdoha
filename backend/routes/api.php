@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminAuthController;
@@ -119,5 +121,47 @@ Route::prefix('v1')->group(function () {
         // Settings Management
         Route::get('/admin/settings', [\App\Http\Controllers\Api\Admin\SettingController::class, 'index']);
         Route::put('/admin/settings', [\App\Http\Controllers\Api\Admin\SettingController::class, 'update']);
+
+        // Admin-authenticated migration runner
+        Route::post('/admin/system/migrate', function () {
+            Artisan::call('migrate', ['--force' => true]);
+            return response()->json([
+                'success' => true,
+                'message' => 'Migrations executed successfully.',
+                'output' => trim(Artisan::output()),
+            ]);
+        });
+    });
+
+    // Browser-runnable migration endpoint (requires MIGRATION_KEY in .env)
+    Route::get('/system/migrate', function (Request $request) {
+        $expectedKey = (string) env('MIGRATION_KEY', '');
+        $providedKey = (string) $request->query('key', '');
+
+        if ($expectedKey === '' || !hash_equals($expectedKey, $providedKey)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Forbidden: invalid or unconfigured migration key.',
+            ], 403);
+        }
+
+        Artisan::call('migrate', ['--force' => true]);
+        $output = trim(Artisan::output());
+
+        if ($request->boolean('seed')) {
+            Artisan::call('db:seed', ['--force' => true]);
+            $output .= "\n" . trim(Artisan::output());
+        }
+
+        if ($request->boolean('clear')) {
+            Artisan::call('optimize:clear');
+            $output .= "\n" . trim(Artisan::output());
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Migrations completed.',
+            'output' => $output,
+        ]);
     });
 });
