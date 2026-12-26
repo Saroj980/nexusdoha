@@ -447,13 +447,6 @@ export default function HeroSlider({ slides, autoPlayInterval = 6000 }: HeroSlid
         </>
       )}
 
-      {/* Scroll Indicator */}
-      <div className="hero-scroll-indicator" style={{ bottom: '4.5rem' }}>
-        <span className="scroll-mouse">
-          <span className="scroll-wheel" />
-        </span>
-        <span className="scroll-text">Scroll to explore</span>
-      </div>
     </section>
   );
 }
